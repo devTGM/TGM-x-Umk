@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -7,7 +16,7 @@
         "show_page_title": true,
         "page_title_alignment": "text-start",
         "info_title": "ABOUT UNMATCHED SUPPLY",
-        "info_content": "<p>Founded in 2022, <strong>Unmatched Supply</strong> (formerly <strong>Unmatched Kicks</strong> / <strong>UNMATCHEDSUPPLY</strong>) is an independent Indian resale retailer specializing in 100% authentic global streetwear, performance activewear, athleisure, limited-edition sneakers, and fitness supplements.</p><p>We source sought-after products through verified secondary market channels and trusted suppliers, making international drops accessible across India without customs hassles or inflated overseas wait times.</p><h4>OUR MISSION</h4><p>Our mission is to bring authentic global streetwear, gym wear, and sneaker culture to India with transparency, reliability, and speed.</p><h4>WHAT WE OFFER</h4><p>Our catalog curates international brands including <strong>Gymshark, YoungLA, Alo Yoga, Fear of God Essentials, Lululemon, Stussy, Supreme, Nike Air Jordan, Nike Dunks, Yeezy</strong>, and fitness supplements such as <strong>Ghost</strong> and <strong>David Protein</strong> — with Instant Ship options on select in-stock items.</p><h4>AUTHENTICITY & INSPECTION</h4><p>Every product handled by Unmatched Supply undergoes a thorough quality and authenticity inspection at our Mumbai facility before dispatch, examining packaging, tags, labels, stitching, and materials. We do not sell counterfeit items.</p><h4>OPERATIONS & PAN-INDIA DELIVERY</h4><p>Orders are verified, packed, and shipped nationwide from our registered Mumbai facility (Shop No 2, Kashi Kunj, Khar West, Plot No 27, 3rd Road, Mumbai, Maharashtra 400052) using tracked courier partners, with zero additional customs fees at delivery.</p><h4>CONNECT WITH US</h4><p>Website: <a href=\"https://www.unmatchedsupply.com\">https://www.unmatchedsupply.com</a><br/>Instagram: <a href=\"https://www.instagram.com/unmatchedkicks.in\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.instagram.com/unmatchedkicks.in</a><br/>WhatsApp: +91 77100 96203<br/>Email: <a href=\"mailto:unmatchedkicks@gmail.com\">unmatchedkicks@gmail.com</a></p><h4>INDEPENDENT RETAILER NOTICE</h4><p>Unmatched Supply operates as an independent resale retailer and is not officially affiliated with or endorsed by the third-party brands featured in our catalog. All trademarks belong to their respective owners.</p>",
+        "info_content": "<p>Founded in 2022, <strong>Unmatched Supply</strong> (formerly <strong>Unmatched Kicks</strong> / <strong>UNMATCHEDSUPPLY</strong>) is an independent Indian resale retailer specializing in 100% authentic global streetwear, performance activewear, athleisure, limited-edition sneakers, and fitness supplements.</p><p>We source sought-after products through verified secondary market channels and trusted suppliers, making international drops accessible across India without customs hassles or inflated overseas wait times.</p><h4>OUR MISSION</h4><p>Our mission is to bring authentic global streetwear, gym wear, and sneaker culture to India with transparency, reliability, and speed.</p><h4>WHAT WE OFFER</h4><p>Our catalog curates international brands including <strong>Gymshark, YoungLA, Alo Yoga, Fear of God Essentials, Lululemon, Stussy, Supreme, Nike Air Jordan, Nike Dunks, Yeezy</strong>, and fitness supplements such as <strong>Ghost</strong> and <strong>David Protein</strong> — with Instant Ship options on select in-stock items.</p><h4>AUTHENTICITY & INSPECTION</h4><p>Every product handled by Unmatched Supply undergoes a thorough quality and authenticity inspection at our Mumbai facility before dispatch, examining packaging, tags, labels, stitching, and materials. We do not sell counterfeit items.</p><h4>OPERATIONS & PAN-INDIA DELIVERY</h4><p>Orders are verified, packed, and shipped nationwide from our registered Mumbai facility (Shop No 2, Kashi Kunj, Khar West, Plot No 27, 3rd Road, Mumbai, Maharashtra 400052) using tracked courier partners, with zero additional customs fees at delivery.</p><h4>CONNECT WITH US</h4><p>Website: <a href=\"https://www.unmatchedsupply.com\">https://www.unmatchedsupply.com</a><br/>Instagram: <a href=\"https://www.instagram.com/unmatchedsupply/\" title=\"https://www.instagram.com/unmatchedsupply/\">https://www.instagram.com/unmatchedsupply/</a><br/>WhatsApp: +91 77100 96203<br/>Email: <a href=\"mailto:support@unmatchedsupply.com\" title=\"mailto:support@unmatchedsupply.com\">support@unmatchedsupply.com</a></p><h4>INDEPENDENT RETAILER NOTICE</h4><p>Unmatched Supply operates as an independent resale retailer and is not officially affiliated with or endorsed by the third-party brands featured in our catalog. All trademarks belong to their respective owners.</p>",
         "section_width": "max-w-narrower",
         "color_scheme": "scheme-1",
         "spacing_top": "2",
@@ -16,7 +25,6 @@
     },
     "faq_about_us": {
       "type": "accordions",
-      "name": "t:sections.accordions.name",
       "blocks": {
         "topic_who": {
           "type": "topic",
@@ -51,6 +59,7 @@
         "topic_authenticity",
         "topic_shipping"
       ],
+      "name": "t:sections.accordions.name",
       "settings": {
         "heading": "Unmatched Supply Quick Facts",
         "enable_faq_schema": true,
