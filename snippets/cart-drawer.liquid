@@ -56,9 +56,6 @@
   endif
 
   assign std_shipping_fee = 24900
-  if cart.total_price >= 1499900
-    assign std_shipping_fee = 0
-  endif
   assign exp_shipping_fee = 149900
   assign initial_grand_total = cart.total_price | plus: std_shipping_fee
 -%}
