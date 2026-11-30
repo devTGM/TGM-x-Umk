@@ -42,23 +42,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
     </noscript>
     <style>
       :root {
-        --font-heading-family: 'Oswald', sans-serif !important;
-        --font-body-family: 'Oswald', sans-serif !important;
-        --font-button-family: 'Oswald', sans-serif !important;
-        --font-italic-family: 'Oswald', sans-serif !important;
+        --font-heading-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        --font-body-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        --font-button-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        --font-italic-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
         --product-card-media-aspect-ratio: {{ settings.product_card_media_aspect_ratio | default: '4/5' }};
         --product-card-media-object-fit: {{ settings.product_card_media_object_fit | default: 'contain' }};
       }
-      body, h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p, a, span, button, input, select, textarea {
-        font-family: 'Oswald', sans-serif !important;
-        text-transform: uppercase !important;
+      body, input, select, textarea {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, button, .button {
+        font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       }
     </style>
 
