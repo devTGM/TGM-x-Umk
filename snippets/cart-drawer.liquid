@@ -17,6 +17,7 @@
 {%- liquid
   assign has_instant_ship = false
   assign has_sourced = false
+  assign has_preorder = false
   assign urgent_item_title = ''
   assign total_compare_at = 0
 
@@ -30,7 +31,24 @@
       assign item_instant = true
     endif
 
-    if item_instant
+    assign item_preorder = false
+    if line_item.product.metafields.custom.pre_order == true or line_item.product.metafields.custom.pre_order.value == true or line_item.product.metafields.custom.pre_order == 'true' or line_item.product.metafields.custom.pre_order.value == 'true' or line_item.product.metafields.theme.preorder == true or line_item.product.metafields.theme.preorder.value == true or line_item.product.metafields.theme.preorder == 'true' or line_item.product.metafields.theme.preorder.value == 'true'
+      assign item_preorder = true
+    endif
+    if vt_lc contains 'pre-order' or vt_lc contains 'preorder' or vt_lc contains 'pre order'
+      assign item_preorder = true
+    endif
+    for tag in line_item.product.tags
+      assign tag_lc = tag | downcase
+      if tag_lc == 'pre-order' or tag_lc == 'preorder' or tag_lc == 'pre order'
+        assign item_preorder = true
+        break
+      endif
+    endfor
+
+    if item_preorder
+      assign has_preorder = true
+    elsif item_instant
       assign has_instant_ship = true
     else
       assign has_sourced = true
@@ -97,8 +115,20 @@
           data-exp-fee="{{ exp_shipping_fee }}"
           data-has-instant="{{ has_instant_ship }}"
           data-has-sourced="{{ has_sourced }}"
+          data-has-preorder="{{ has_preorder }}"
         >
-          <div class="ms-scroll-area">
+          <div
+            class="ms-scroll-area"
+            data-ms-cart-meta
+            data-subtotal="{{ cart.total_price }}"
+            data-compare-total="{{ total_compare_at }}"
+            data-savings="{{ total_savings }}"
+            data-std-fee="{{ std_shipping_fee }}"
+            data-exp-fee="{{ exp_shipping_fee }}"
+            data-has-instant="{{ has_instant_ship }}"
+            data-has-sourced="{{ has_sourced }}"
+            data-has-preorder="{{ has_preorder }}"
+          >
             <div class="mscart-strip" aria-hidden="true">
               <div class="mscart-strip__track">
                 <div class="mscart-strip__group">
@@ -177,9 +207,15 @@
                     <span>{{- cart.item_count }} {{ cart.item_count | pluralize: 'Item', 'Items' -}}</span>
                   </div>
 
-                  {%- if has_instant_ship and has_sourced -%}
+                  {%- if has_instant_ship and has_sourced or has_instant_ship and has_preorder -%}
                     <div class="mscart-split">
-                      This order arrives in two parts. Instant Ship items dispatch within 24 hours; sourced items arrive in 7&ndash;11 business days.
+                      {%- if has_preorder and has_sourced -%}
+                        This order arrives in multiple parts. Instant Ship items dispatch within 24 hours; standard dispatch items take 14 business days; Pre-Order items take 14 business days to source and ship in 2 days.
+                      {%- elsif has_preorder -%}
+                        This order arrives in two parts. Instant Ship items dispatch within 24 hours; Pre-Order items take 14 business days to source and ship in 2 days.
+                      {%- else -%}
+                        This order arrives in two parts. Instant Ship items dispatch within 24 hours; standard dispatch items take 14 business days.
+                      {%- endif -%}
                     </div>
                   {%- endif -%}
 
@@ -239,7 +275,13 @@
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
                         <span class="mscart-pc__title" style="display:block;">Standard Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">7&ndash;11 Business Days</span>
+                        <span class="mscart-pc__sub" style="display:block;">
+                          {%- if has_preorder and has_sourced == false and has_instant_ship == false -%}
+                            14 Business Days to Source, Ships in 2 Days
+                          {%- else -%}
+                            14 Business Days
+                          {%- endif -%}
+                        </span>
                       </span>
                       <span class="mscart-pc__price">
                         {%- if std_shipping_fee == 0 -%}Free{%- else -%}{{ std_shipping_fee | money }}{%- endif -%}

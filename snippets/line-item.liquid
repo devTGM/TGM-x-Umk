@@ -205,6 +205,28 @@
       assign is_instant_ship = true
     endif
 
+    assign is_pre_order = false
+    if line_item.product.metafields.custom.pre_order == true or line_item.product.metafields.custom.pre_order.value == true or line_item.product.metafields.custom.pre_order == 'true' or line_item.product.metafields.custom.pre_order.value == 'true' or line_item.product.metafields.theme.preorder == true or line_item.product.metafields.theme.preorder.value == true or line_item.product.metafields.theme.preorder == 'true' or line_item.product.metafields.theme.preorder.value == 'true'
+      assign is_pre_order = true
+    endif
+    if variant_title_lc contains 'pre-order' or variant_title_lc contains 'preorder' or variant_title_lc contains 'pre order'
+      assign is_pre_order = true
+    endif
+    for tag in line_item.product.tags
+      assign tag_lc = tag | downcase
+      if tag_lc == 'pre-order' or tag_lc == 'preorder' or tag_lc == 'pre order'
+        assign is_pre_order = true
+        break
+      endif
+    endfor
+
+    assign item_delivery_type = 'sourced'
+    if is_pre_order
+      assign item_delivery_type = 'preorder'
+    elsif is_instant_ship
+      assign item_delivery_type = 'instant'
+    endif
+
     assign drawer_max_qty = 99
     if line_item.variant.inventory_management == 'shopify' and line_item.variant.inventory_policy != 'continue' and line_item.variant.inventory_quantity > 0
       assign drawer_max_qty = line_item.variant.inventory_quantity
@@ -227,7 +249,7 @@
     class="cart-item ms-cart-item"
     id="CartItem-{{- line_item_index -}}"
     data-ms-item
-    data-delivery-type="{{ is_instant_ship | ternary: 'instant', 'sourced' }}"
+    data-delivery-type="{{ item_delivery_type }}"
   >
     <div class="ms-cart-item__media">
       {{ product_image }}
@@ -265,12 +287,15 @@
       {{ discounts_list }}
 
       <div class="mscart-eta">
-        {%- if is_instant_ship -%}
+        {%- if is_pre_order -%}
+          <span class="slow">Pre-Order</span>
+          <span> &middot; 14 Business Days to Source, Ships in 2 Days</span>
+        {%- elsif is_instant_ship -%}
           <span class="go">Instant Ship</span>
           <span> &middot; Ships Within 24 Hours</span>
         {%- else -%}
           <span class="slow">Standard Dispatch</span>
-          <span> &middot; 7&ndash;11 Business Days &middot; Authenticated at Mumbai Hub</span>
+          <span> &middot; 14 Business Days &middot; Authenticated at Mumbai Hub</span>
         {%- endif -%}
       </div>
 

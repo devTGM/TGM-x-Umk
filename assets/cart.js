@@ -45,6 +45,25 @@ if (cartDrawer) {
       ]
     : [];
 }
+function syncTargetDataset(html, selector, targetEl) {
+  if (!html || !targetEl) return;
+  try {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const nextEl =
+      doc.querySelector(selector) ||
+      doc.querySelector("#CartDrawer-Body") ||
+      doc.querySelector("[data-cart-body]");
+    if (!nextEl) return;
+    Array.from(nextEl.attributes).forEach((attr) => {
+      if (attr.name.startsWith("data-")) {
+        targetEl.setAttribute(attr.name, attr.value);
+      }
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
 class CartRemoveButton extends HTMLElement {
   constructor() {
     (super(),
@@ -100,13 +119,17 @@ class CartItems extends HTMLElement {
         (this.getSectionsToRender()?.forEach((e) => {
           const t =
             document.querySelector(e.selector) || document.querySelector(e.id);
-          t
-            ? n.errors ||
-              (t.innerHTML = this.getSectionInnerHTML(
+          if (t) {
+            if (!n.errors && n.sections && n.sections[e.section]) {
+              syncTargetDataset(n.sections[e.section], e.selector, t);
+              t.innerHTML = this.getSectionInnerHTML(
                 n.sections[e.section],
                 e.selector,
-              ))
-            : console.error(`Element with selector ${e.selector} not found`);
+              );
+            }
+          } else {
+            console.error(`Element with selector ${e.selector} not found`);
+          }
         }),
           n.errors ||
             (this.totalItemCount = this.calculateTotalItemCount(n.items)),
@@ -236,6 +259,7 @@ class CartDrawer extends HTMLElement {
       const targetEl =
         document.querySelector(item.id) || document.querySelector(item.selector);
       if (targetEl && e.sections && e.sections[item.section]) {
+        syncTargetDataset(e.sections[item.section], item.selector, targetEl);
         const inner = this.getSectionInnerHTML(
           e.sections[item.section],
           item.selector,
@@ -453,11 +477,27 @@ document.addEventListener("click", function (e) {
     const bodyEl = document.getElementById("CartDrawer-Body");
     if (!bodyEl) return;
 
-    const subtotal = parseInt(bodyEl.dataset.subtotal || "0", 10);
-    const compareTotal = parseInt(bodyEl.dataset.compareTotal || "0", 10);
-    const savings = parseInt(bodyEl.dataset.savings || "0", 10);
-    const stdFee = parseInt(bodyEl.dataset.stdFee || "0", 10);
-    const expFee = parseInt(bodyEl.dataset.expFee || "149900", 10);
+    const metaEl = bodyEl.querySelector("[data-ms-cart-meta]") || bodyEl;
+    const priceAttrEl = bodyEl.querySelector("[data-cart-total-price]");
+    const rawSubtotal =
+      metaEl.dataset.subtotal ??
+      priceAttrEl?.dataset.cartTotalPrice ??
+      bodyEl.dataset.subtotal ??
+      "0";
+    const subtotal = parseInt(rawSubtotal, 10) || 0;
+    const compareTotal =
+      parseInt(
+        metaEl.dataset.compareTotal ?? bodyEl.dataset.compareTotal ?? "0",
+        10,
+      ) || 0;
+    const savings =
+      parseInt(metaEl.dataset.savings ?? bodyEl.dataset.savings ?? "0", 10) ||
+      0;
+    const stdFee =
+      parseInt(metaEl.dataset.stdFee ?? bodyEl.dataset.stdFee ?? "0", 10) || 0;
+    const expFee =
+      parseInt(metaEl.dataset.expFee ?? bodyEl.dataset.expFee ?? "149900", 10) ||
+      0;
     const prefix = detectCurrencyPrefix(bodyEl);
 
     const deliveryMode = sessionStorage.getItem("umk_ms_delivery") || "standard";
