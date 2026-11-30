@@ -289,15 +289,17 @@
                     <button
                       type="button"
                       class="mscart-pc js-ms-payment-opt"
-                      data-payment-mode="cod"
+                      data-payment-mode="emi"
                       aria-pressed="false"
                     >
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
-                        <span class="mscart-pc__title" style="display:block;">Cash On Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">Pay When It Arrives</span>
+                        <span class="mscart-pc__title" style="display:block;">Unmatched Pay Later &middot; 0% EMI</span>
+                        <span class="mscart-pc__sub" style="display:block;">
+                          <span class="dt-emi-highlight">3 Months 0% EMI</span> &middot; UPI &amp; Cards via Snapmint
+                        </span>
                       </span>
-                      <span class="mscart-pc__price" data-ms-pay-cod-price>{{- initial_grand_total | money -}}</span>
+                      <span class="mscart-pc__price" data-ms-pay-emi-price>{{- initial_grand_total | divided_by: 3 | money_without_trailing_zeros -}}/mo</span>
                     </button>
                   </div>
 

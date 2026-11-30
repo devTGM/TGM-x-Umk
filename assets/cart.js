@@ -476,7 +476,8 @@ document.addEventListener("click", function (e) {
     const prefix = detectCurrencyPrefix(bodyEl);
 
     const deliveryMode = sessionStorage.getItem("umk_ms_delivery") || "standard";
-    const paymentMode = sessionStorage.getItem("umk_ms_payment") || "online";
+    const storedPayMode = sessionStorage.getItem("umk_ms_payment") || "online";
+    const paymentMode = storedPayMode === "emi" ? "emi" : "online";
 
     const expressDateStr = addBusinessDays(2);
     const instantDateStr = addBusinessDays(2);
@@ -538,8 +539,10 @@ document.addEventListener("click", function (e) {
 
     const payOnlineEl = bodyEl.querySelector("[data-ms-pay-online-price]");
     if (payOnlineEl) payOnlineEl.textContent = formattedGrand;
-    const payCodEl = bodyEl.querySelector("[data-ms-pay-cod-price]");
-    if (payCodEl) payCodEl.textContent = formattedGrand;
+    const payEmiEl = bodyEl.querySelector("[data-ms-pay-emi-price]");
+    if (payEmiEl) {
+      payEmiEl.textContent = `${formatMoneyInr(Math.round(grandTotal / 3), prefix)}/mo`;
+    }
 
     const grandWasEl = bodyEl.querySelector("[data-ms-grand-was]");
     const grandPctEl = bodyEl.querySelector("[data-ms-grand-pct]");
