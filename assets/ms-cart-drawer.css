@@ -617,6 +617,15 @@ cart-drawer .mscart-controls {
   margin-top: 2px;
 }
 
+cart-drawer .mscart-controls cart-remove-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  margin-block-start: 0 !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+}
+
 /* Quantity Stepper (Matches Store's 6px-8px crisp border-radius) */
 cart-drawer .mscart-step {
   display: inline-flex;

@@ -216,6 +216,12 @@
     if line_orig_total > line_final_total and line_orig_total > 0
       assign item_discount_pct = line_orig_total | minus: line_final_total | times: 100 | divided_by: line_orig_total
     endif
+
+    assign item_vendor = line_item.vendor | strip
+    assign item_vendor_lc = item_vendor | downcase
+    if item_vendor_lc contains 'unmatched kicks' or item_vendor_lc contains 'unamtched kicks'
+      assign item_vendor = 'Unmatched Supply'
+    endif
   -%}
   <article
     class="cart-item ms-cart-item"
@@ -230,8 +236,8 @@
     <div class="ms-cart-item__body">
       <div class="ms-cart-item__top">
         <div class="ms-cart-item__info">
-          {%- if line_item.vendor != blank -%}
-            <p class="mscart-brand">{{- line_item.vendor | escape -}}</p>
+          {%- if item_vendor != blank -%}
+            <p class="mscart-brand">{{- item_vendor | escape -}}</p>
           {%- endif -%}
           <a href="{{- line_item.url -}}" class="mscart-name">
             {{- line_item.product.title | escape -}}

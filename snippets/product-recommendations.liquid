@@ -70,7 +70,14 @@
                         <a href="{{ recommendation.url }}">{{ recommendation.title | escape }}</a>
                       </h2>
                       <p class="mscart-bnmeta">
-                        {%- if recommendation.vendor != blank -%}{{ recommendation.vendor | escape }}{%- else -%}Unmatched Supply{%- endif -%}
+                        {%- liquid
+                          assign rec_vendor = recommendation.vendor | strip
+                          assign rec_vendor_lc = rec_vendor | downcase
+                          if rec_vendor == blank or rec_vendor_lc contains 'unmatched kicks' or rec_vendor_lc contains 'unamtched kicks'
+                            assign rec_vendor = 'Unmatched Supply'
+                          endif
+                        -%}
+                        {{ rec_vendor | escape }}
                         {%- unless is_single_variant -%} &middot; {{ recommendation.variants.size }} Sizes Available{%- endunless -%}
                       </p>
                     </div>
