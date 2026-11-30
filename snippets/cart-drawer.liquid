@@ -131,9 +131,6 @@
                 </h1>
 
                 <div class="mscart-hmeta">
-                  {%- if cart != empty -%}
-                    <strong>Arriving From <span data-ms-hero-date>Soon</span></strong>
-                  {%- endif -%}
                   <span>Every Item Authenticated By Hand Before It Ships.</span>
                   <a
                     href="{{- section.settings.button_url | default: routes.all_products_collection_url -}}"
@@ -242,7 +239,7 @@
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
                         <span class="mscart-pc__title" style="display:block;">Standard Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">Delivered By <span data-ms-std-date>7&ndash;11 Days</span></span>
+                        <span class="mscart-pc__sub" style="display:block;">7&ndash;11 Business Days</span>
                       </span>
                       <span class="mscart-pc__price">
                         {%- if std_shipping_fee == 0 -%}Free{%- else -%}{{ std_shipping_fee | money }}{%- endif -%}
@@ -258,7 +255,7 @@
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
                         <span class="mscart-pc__title" style="display:block;">Express Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">Priority Dispatch &middot; Delivered By <span data-ms-exp-date>2&ndash;3 Days</span></span>
+                        <span class="mscart-pc__sub" style="display:block;">Priority Dispatch &middot; 2&ndash;4 Business Days</span>
                       </span>
                       <span class="mscart-pc__price">{{- exp_shipping_fee | money -}}</span>
                     </button>

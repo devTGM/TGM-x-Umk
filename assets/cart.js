@@ -363,20 +363,6 @@ document.addEventListener("click", function (e) {
 (function () {
   let holdInterval = null;
 
-  function addBusinessDays(daysToAdd) {
-    const d = new Date();
-    let added = 0;
-    while (added < daysToAdd) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0) added++;
-    }
-    return d.toLocaleDateString("en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-    });
-  }
-
   function formatMoneyInr(paise, currencyPrefix) {
     const rupees = Math.round(paise / 100);
     return `${currencyPrefix}${rupees.toLocaleString("en-IN")}`;
@@ -472,34 +458,11 @@ document.addEventListener("click", function (e) {
     const savings = parseInt(bodyEl.dataset.savings || "0", 10);
     const stdFee = parseInt(bodyEl.dataset.stdFee || "0", 10);
     const expFee = parseInt(bodyEl.dataset.expFee || "149900", 10);
-    const hasInstant = bodyEl.dataset.hasInstant === "true";
     const prefix = detectCurrencyPrefix(bodyEl);
 
     const deliveryMode = sessionStorage.getItem("umk_ms_delivery") || "standard";
     const storedPayMode = sessionStorage.getItem("umk_ms_payment") || "online";
     const paymentMode = storedPayMode === "emi" ? "emi" : "online";
-
-    const expressDateStr = addBusinessDays(2);
-    const instantDateStr = addBusinessDays(2);
-    const stdDateStr = addBusinessDays(7);
-
-    const stdDateEl = bodyEl.querySelector("[data-ms-std-date]");
-    if (stdDateEl) stdDateEl.textContent = stdDateStr;
-    const expDateEl = bodyEl.querySelector("[data-ms-exp-date]");
-    if (expDateEl) expDateEl.textContent = expressDateStr;
-
-    const heroDateEl = bodyEl.querySelector("[data-ms-hero-date]");
-    if (heroDateEl) {
-      heroDateEl.textContent =
-        deliveryMode === "express" || hasInstant ? expressDateStr : stdDateStr;
-    }
-
-    bodyEl.querySelectorAll('[data-ms-eta-date="instant"]').forEach((el) => {
-      el.textContent = instantDateStr;
-    });
-    bodyEl.querySelectorAll('[data-ms-eta-date="sourced"]').forEach((el) => {
-      el.textContent = deliveryMode === "express" ? expressDateStr : stdDateStr;
-    });
 
     bodyEl.querySelectorAll(".js-ms-delivery-opt").forEach((btn) => {
       btn.setAttribute(
