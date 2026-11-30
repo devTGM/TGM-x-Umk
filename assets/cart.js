@@ -117,6 +117,9 @@ class CartItems extends HTMLElement {
           s.querySelector(`[name="${r}"]`).focus(),
           updateCartCounters(),
           updateFreeShipping());
+        if (typeof window.initMsCartDrawer === "function") {
+          window.initMsCartDrawer();
+        }
       })
       .finally(() => this.classList.remove("is-loading"));
   }
@@ -174,6 +177,9 @@ class CartDrawer extends HTMLElement {
     if (typeof window.initFastrr === "function") {
       window.initFastrr();
     }
+    if (typeof window.initMsCartDrawer === "function") {
+      window.initMsCartDrawer();
+    }
     (e && this.setActiveElement(e),
       this.classList.add("is-visible"),
       (document.querySelector("body").style.overflow = "hidden"),
@@ -211,6 +217,9 @@ class CartDrawer extends HTMLElement {
     }
   }
   handleOutsideClick = (e) => {
+    if (e.target && typeof e.target.closest === "function" && e.target.closest("quick-cart-drawer")) {
+      return;
+    }
     const t = this.querySelector(".cart-drawer__inner");
     t && !t.contains(e.target) && this.close();
   };
@@ -238,6 +247,7 @@ class CartDrawer extends HTMLElement {
     });
     if (typeof updateCartCounters === "function") updateCartCounters();
     if (typeof updateFreeShipping === "function") updateFreeShipping();
+    if (typeof window.initMsCartDrawer === "function") window.initMsCartDrawer();
     t && this.open();
   }
   getSectionsToRender() {
@@ -334,7 +344,7 @@ document.addEventListener("click", function (e) {
           if (typeof updateCartCounters === "function") updateCartCounters();
           if (typeof updateFreeShipping === "function") updateFreeShipping();
 
-          btn.innerHTML = `<span>✓</span> ADDED`;
+          btn.innerHTML = `Added &#10003;`;
           setTimeout(() => {
             btn.innerHTML = originalContent;
             btn.removeAttribute("disabled");
@@ -348,3 +358,256 @@ document.addEventListener("click", function (e) {
       });
   }
 });
+
+/* Mainstreet-inspired Cart Drawer Interactive Controller */
+(function () {
+  let holdInterval = null;
+
+  function addBusinessDays(daysToAdd) {
+    const d = new Date();
+    let added = 0;
+    while (added < daysToAdd) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0) added++;
+    }
+    return d.toLocaleDateString("en-IN", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    });
+  }
+
+  function formatMoneyInr(paise, currencyPrefix) {
+    const rupees = Math.round(paise / 100);
+    return `${currencyPrefix}${rupees.toLocaleString("en-IN")}`;
+  }
+
+  function detectCurrencyPrefix(bodyEl) {
+    const subEl = bodyEl.querySelector("[data-cart-total-price]");
+    if (subEl) {
+      const txt = subEl.textContent.trim();
+      const match = txt.match(/^([^\d\s]+\s?)/);
+      if (match) return match[1];
+    }
+    return "Rs. ";
+  }
+
+  function syncHoldTimer() {
+    if (holdInterval) {
+      clearInterval(holdInterval);
+      holdInterval = null;
+    }
+    const timerEl = document.querySelector("[data-ms-hold-timer]");
+    if (!timerEl) {
+      sessionStorage.removeItem("umk_ms_hold_end");
+      return;
+    }
+    let endTs = parseInt(sessionStorage.getItem("umk_ms_hold_end") || "0", 10);
+    const now = Date.now();
+    if (!endTs || endTs <= now || endTs - now > 600000) {
+      endTs = now + 10 * 60 * 1000;
+      sessionStorage.setItem("umk_ms_hold_end", String(endTs));
+    }
+    const renderTick = () => {
+      const el = document.querySelector("[data-ms-hold-timer]");
+      if (!el) {
+        if (holdInterval) clearInterval(holdInterval);
+        return;
+      }
+      const rem = Math.max(0, Math.floor((endTs - Date.now()) / 1000));
+      const m = Math.floor(rem / 60);
+      const s = String(rem % 60).padStart(2, "0");
+      el.textContent = `${m}:${s}`;
+      if (rem === 0 && holdInterval) {
+        clearInterval(holdInterval);
+      }
+    };
+    renderTick();
+    holdInterval = setInterval(renderTick, 1000);
+  }
+
+  function syncStepperStates(root) {
+    root.querySelectorAll(".mscart-step quantity-input").forEach((qi) => {
+      const input = qi.querySelector("input.quantity__input");
+      const decBtn = qi.querySelector('button[name="decrement"]');
+      const incBtn = qi.querySelector('button[name="increment"]');
+      if (!input) return;
+      const val = parseInt(input.value || "1", 10);
+      const min = parseInt(input.getAttribute("min") || "1", 10);
+      const max = parseInt(input.getAttribute("max") || "99", 10);
+      if (decBtn) {
+        const atMin = val <= min;
+        decBtn.disabled = atMin;
+        decBtn.classList.toggle("is-disabled", atMin);
+      }
+      if (incBtn) {
+        const atMax = val >= max;
+        incBtn.disabled = atMax;
+        incBtn.classList.toggle("is-disabled", atMax);
+      }
+    });
+  }
+
+  function syncWishlistButtons(root) {
+    if (!window.Wishlist || typeof window.Wishlist.getItems !== "function") return;
+    const saved = window.Wishlist.getItems();
+    root.querySelectorAll(".js-ms-save-wishlist").forEach((btn) => {
+      const handle = btn.dataset.productHandle;
+      if (handle && saved.includes(handle)) {
+        btn.classList.add("is-saved");
+        btn.textContent = "Saved \u2713";
+      } else {
+        btn.classList.remove("is-saved");
+        btn.textContent = "Save To Wishlist";
+      }
+    });
+  }
+
+  function initMsCartDrawer() {
+    const bodyEl = document.getElementById("CartDrawer-Body");
+    if (!bodyEl) return;
+
+    const subtotal = parseInt(bodyEl.dataset.subtotal || "0", 10);
+    const compareTotal = parseInt(bodyEl.dataset.compareTotal || "0", 10);
+    const savings = parseInt(bodyEl.dataset.savings || "0", 10);
+    const stdFee = parseInt(bodyEl.dataset.stdFee || "0", 10);
+    const expFee = parseInt(bodyEl.dataset.expFee || "149900", 10);
+    const hasInstant = bodyEl.dataset.hasInstant === "true";
+    const prefix = detectCurrencyPrefix(bodyEl);
+
+    const deliveryMode = sessionStorage.getItem("umk_ms_delivery") || "standard";
+    const paymentMode = sessionStorage.getItem("umk_ms_payment") || "online";
+
+    const expressDateStr = addBusinessDays(2);
+    const instantDateStr = addBusinessDays(2);
+    const stdDateStr = addBusinessDays(7);
+
+    const stdDateEl = bodyEl.querySelector("[data-ms-std-date]");
+    if (stdDateEl) stdDateEl.textContent = stdDateStr;
+    const expDateEl = bodyEl.querySelector("[data-ms-exp-date]");
+    if (expDateEl) expDateEl.textContent = expressDateStr;
+
+    const heroDateEl = bodyEl.querySelector("[data-ms-hero-date]");
+    if (heroDateEl) {
+      heroDateEl.textContent =
+        deliveryMode === "express" || hasInstant ? expressDateStr : stdDateStr;
+    }
+
+    bodyEl.querySelectorAll('[data-ms-eta-date="instant"]').forEach((el) => {
+      el.textContent = instantDateStr;
+    });
+    bodyEl.querySelectorAll('[data-ms-eta-date="sourced"]').forEach((el) => {
+      el.textContent = deliveryMode === "express" ? expressDateStr : stdDateStr;
+    });
+
+    bodyEl.querySelectorAll(".js-ms-delivery-opt").forEach((btn) => {
+      btn.setAttribute(
+        "aria-pressed",
+        btn.dataset.deliveryMode === deliveryMode ? "true" : "false",
+      );
+    });
+    bodyEl.querySelectorAll(".js-ms-payment-opt").forEach((btn) => {
+      btn.setAttribute(
+        "aria-pressed",
+        btn.dataset.paymentMode === paymentMode ? "true" : "false",
+      );
+    });
+
+    const activeShippingFee = deliveryMode === "express" ? expFee : stdFee;
+    const grandTotal = subtotal + activeShippingFee;
+
+    const shipLabelEl = bodyEl.querySelector("[data-ms-shipping-label]");
+    const shipValEl = bodyEl.querySelector("[data-ms-shipping-val]");
+    if (shipLabelEl) {
+      shipLabelEl.textContent =
+        deliveryMode === "express" ? "Express Delivery" : "Standard Shipping";
+    }
+    if (shipValEl) {
+      shipValEl.textContent =
+        activeShippingFee === 0
+          ? "Free"
+          : formatMoneyInr(activeShippingFee, prefix);
+    }
+
+    const formattedGrand = formatMoneyInr(grandTotal, prefix);
+    const grandEl = bodyEl.querySelector("[data-ms-grand-total]");
+    if (grandEl) grandEl.textContent = formattedGrand;
+
+    const stickyEl = bodyEl.querySelector("[data-ms-sticky-total]");
+    if (stickyEl) stickyEl.textContent = formattedGrand;
+
+    const payOnlineEl = bodyEl.querySelector("[data-ms-pay-online-price]");
+    if (payOnlineEl) payOnlineEl.textContent = formattedGrand;
+    const payCodEl = bodyEl.querySelector("[data-ms-pay-cod-price]");
+    if (payCodEl) payCodEl.textContent = formattedGrand;
+
+    const grandWasEl = bodyEl.querySelector("[data-ms-grand-was]");
+    const grandPctEl = bodyEl.querySelector("[data-ms-grand-pct]");
+    if (grandWasEl && savings > 0 && compareTotal > subtotal) {
+      const origWithShip = compareTotal + activeShippingFee;
+      grandWasEl.textContent = formatMoneyInr(origWithShip, prefix);
+      if (grandPctEl && origWithShip > grandTotal) {
+        const pct = Math.round(((origWithShip - grandTotal) / origWithShip) * 100);
+        grandPctEl.textContent = `${pct}% Off`;
+      }
+    }
+
+    syncStepperStates(bodyEl);
+    syncWishlistButtons(bodyEl);
+    syncHoldTimer();
+  }
+
+  window.initMsCartDrawer = initMsCartDrawer;
+
+  document.addEventListener("click", (e) => {
+    const delBtn = e.target.closest(".js-ms-delivery-opt");
+    if (delBtn) {
+      e.preventDefault();
+      sessionStorage.setItem(
+        "umk_ms_delivery",
+        delBtn.dataset.deliveryMode || "standard",
+      );
+      initMsCartDrawer();
+      return;
+    }
+
+    const payBtn = e.target.closest(".js-ms-payment-opt");
+    if (payBtn) {
+      e.preventDefault();
+      sessionStorage.setItem(
+        "umk_ms_payment",
+        payBtn.dataset.paymentMode || "online",
+      );
+      initMsCartDrawer();
+      return;
+    }
+
+    const wishBtn = e.target.closest(".js-ms-save-wishlist");
+    if (wishBtn) {
+      e.preventDefault();
+      const handle = wishBtn.dataset.productHandle;
+      if (handle && window.Wishlist && typeof window.Wishlist.addItem === "function") {
+        window.Wishlist.addItem(handle);
+        wishBtn.classList.add("is-saved");
+        wishBtn.textContent = "Saved \u2713";
+      }
+      return;
+    }
+
+    const arrowBtn = e.target.closest(".js-ms-banner-prev, .js-ms-banner-next");
+    if (arrowBtn) {
+      e.preventDefault();
+      const wrap = arrowBtn.closest(".mscart-banner-wrap");
+      if (!wrap) return;
+      const slides = Array.from(wrap.querySelectorAll("[data-ms-banner-slide]"));
+      if (slides.length <= 1) return;
+      const currentIdx = slides.findIndex((s) => !s.classList.contains("hidden"));
+      const activeIdx = currentIdx >= 0 ? currentIdx : 0;
+      const dir = arrowBtn.classList.contains("js-ms-banner-next") ? 1 : -1;
+      const nextIdx = (activeIdx + dir + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("hidden", i !== nextIdx));
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", initMsCartDrawer);
+})();

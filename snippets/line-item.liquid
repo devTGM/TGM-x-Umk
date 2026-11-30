@@ -194,37 +194,115 @@
 {% endcapture %}
 
 {% comment %} MAIN TEMPLATE STRUCTURE {% endcomment %}
-<div class="cart-item" id="CartItem-{{- line_item_index -}}">
+{%- if cart_item != true -%}
+  {%- liquid
+    assign is_instant_ship = false
+    if line_item.product.metafields.custom.instant_ship == true or line_item.product.metafields.custom.instant_ship.value == true or line_item.product.metafields.custom.instant_ship == 'true' or line_item.product.metafields.custom.instant_ship.value == 'true'
+      assign is_instant_ship = true
+    endif
+    assign variant_title_lc = line_item.variant.title | downcase
+    if variant_title_lc contains 'instant' or variant_title_lc contains 'same day' or variant_title_lc contains '24 hour'
+      assign is_instant_ship = true
+    endif
 
-  {%- if cart_item != true -%}
-    {% comment %} CART DRAWER LAYOUT {% endcomment %}
-    <div class="cart-item__media">{{ product_image }}</div>
+    assign drawer_max_qty = 99
+    if line_item.variant.inventory_management == 'shopify' and line_item.variant.inventory_policy != 'continue' and line_item.variant.inventory_quantity > 0
+      assign drawer_max_qty = line_item.variant.inventory_quantity
+    endif
 
-    <div class="cart-item__details custom-drawer-details">
-      <div class="cart-item__content">
-        <div class="cart-item__content-header">
-          <div class="cart-item__title-options">
-            {{ product_title }}
-            {{ product_options }}
-            {{ product_properties }}
-
-            {%- if line_item.selling_plan_allocation != nil -%}
-              <p class="cart-item__plan">{{- line_item.selling_plan_allocation.selling_plan.name -}}</p>
-            {%- endif -%}
-          </div>
-          <div class="cart-item__price-right" {{ rtl_attr }}>{{ price_display }}</div>
-        </div>
-
-        {{ discounts_list }}
-        <p class="cart-item__error color-red" role="alert" data-line-item-error data-line="{{- line_item_index -}}"></p>
-      </div>
-
-      <div class="cart-item__actions">
-        <div class="cart-item__actions--top">{{ quantity_controls }}</div>
-      </div>
+    assign line_final_total = line_item_final_price | times: line_item.quantity
+    assign line_orig_total = line_item_original_price | times: line_item.quantity
+    assign item_discount_pct = 0
+    if line_orig_total > line_final_total and line_orig_total > 0
+      assign item_discount_pct = line_orig_total | minus: line_final_total | times: 100 | divided_by: line_orig_total
+    endif
+  -%}
+  <article
+    class="cart-item ms-cart-item"
+    id="CartItem-{{- line_item_index -}}"
+    data-ms-item
+    data-delivery-type="{{ is_instant_ship | ternary: 'instant', 'sourced' }}"
+  >
+    <div class="ms-cart-item__media">
+      {{ product_image }}
     </div>
 
-  {%- else -%}
+    <div class="ms-cart-item__body">
+      <div class="ms-cart-item__top">
+        <div class="ms-cart-item__info">
+          {%- if line_item.vendor != blank -%}
+            <p class="mscart-brand">{{- line_item.vendor | escape -}}</p>
+          {%- endif -%}
+          <a href="{{- line_item.url -}}" class="mscart-name">
+            {{- line_item.product.title | escape -}}
+          </a>
+          <div class="mscart-var">
+            {{ product_options }}
+            {{ product_properties }}
+            {%- if line_item.selling_plan_allocation != nil -%}
+              <span>{{- line_item.selling_plan_allocation.selling_plan.name -}}</span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="mscart-price" {{ rtl_attr }}>
+          <span class="mscart-price__now">{{- line_final_total | money -}}</span>
+          {%- if line_orig_total > line_final_total -%}
+            <s class="mscart-price__was">{{- line_orig_total | money -}}</s>
+            {%- if item_discount_pct > 0 -%}
+              <span class="mscart-off">{{- item_discount_pct -}}% Under Retail</span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {{ discounts_list }}
+
+      <div class="mscart-eta">
+        {%- if is_instant_ship -%}
+          <span class="go">Instant Ship &middot; Delivered By <span data-ms-eta-date="instant">Soon</span></span>
+          <span> &middot; Ships Within 24 Hours</span>
+        {%- else -%}
+          <span class="slow">Delivered By <span data-ms-eta-date="sourced">7&ndash;11 Days</span></span>
+          <span> &middot; Authenticated at Mumbai Hub</span>
+        {%- endif -%}
+      </div>
+
+      <p class="cart-item__error color-red" role="alert" data-line-item-error data-line="{{- line_item_index -}}"></p>
+
+      <div class="mscart-controls">
+        <div class="mscart-step">
+          {%- render 'quantity-input',
+            product_ref: line_item.product,
+            value: line_item.quantity,
+            name: 'updates[]',
+            min: 1,
+            max: drawer_max_qty,
+            index: line_item_index,
+            hide_label: true,
+            cart_item: cart_item
+          -%}
+        </div>
+
+        <button
+          type="button"
+          class="mscart-link js-ms-save-wishlist"
+          data-product-handle="{{- line_item.product.handle -}}"
+        >
+          Save To Wishlist
+        </button>
+
+        <cart-remove-button id="Remove-{{- line_item_index -}}" data-index="{{- line_item_index -}}">
+          <a href="{{- line_item.url_to_remove -}}" title="{{- 'cart.remove' | t -}}" class="mscart-link">
+            Remove
+          </a>
+        </cart-remove-button>
+      </div>
+    </div>
+  </article>
+
+{%- else -%}
+<div class="cart-item" id="CartItem-{{- line_item_index -}}">
     {% comment %} CART PAGE LAYOUT {% endcomment %}
     <div class="cart-item__content-area">
       <div class="cart-item__media">{{ product_image }}</div>
@@ -254,8 +332,8 @@
 
     <div class="cart-item__actions">{{ quantity_controls }}</div>
     <div class="cart-item__total-price" {{ rtl_attr }}>{{ line_price_display }}</div>
-  {%- endif -%}
-</div>
+  </div>
+{%- endif -%}
 {% comment %}
 
 This file has been rewritten to preserve the original behavior.

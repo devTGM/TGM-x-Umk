@@ -1,0 +1,1253 @@
+/* Mainstreet-Inspired Cart Drawer Design System for Unmatched Supply */
+/* Scoped strictly to cart-drawer so PDP, Collection & /cart page stay untouched */
+
+cart-drawer {
+  --ms-ink: #111111;
+  --ms-sub: #6E6E6E;
+  --ms-line: #EBEBEB;
+  --ms-soft: #F3F3F3;
+  --ms-page: #FFFFFF;
+  --ms-card: #F7F7F7;
+  --ms-green: #1E7A3C;
+  --ms-mint: #E8F3EC;
+  --ms-mint-ink: #16602F;
+  --ms-accent: #E0472F;
+  --ms-accent-soft: #FDEDEA;
+  --ms-accent-ink: #B4331D;
+  --ms-deep: #111111;
+  --ms-on-deep: #FFFFFF;
+  --ms-on-deep-sub: #B5B5B5;
+  --ms-gold: #F2C94C;
+  --ms-font: "Helvetica Neue", Helvetica, var(--font-body-family, Arial), sans-serif;
+}
+
+/* 1. Outer Slide-Over Shell */
+cart-drawer.is-visible .cart-drawer::before {
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(2px);
+}
+
+cart-drawer .cart-drawer__inner {
+  width: clamp(560px, 50vw, 720px) !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  background: var(--ms-page) !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.18) !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transform: translateX(102%) !important;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease, visibility 0.45s ease !important;
+  font-family: var(--ms-font) !important;
+  color: var(--ms-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+cart-drawer.is-visible .cart-drawer__inner {
+  transform: translateX(0) !important;
+}
+
+@media screen and (max-width: 989px) {
+  cart-drawer .cart-drawer__inner {
+    width: min(92vw, 620px) !important;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .cart-drawer__inner {
+    width: 100vw !important;
+    min-width: 0 !important;
+  }
+}
+
+/* 2. Outer Fixed Drawer Top Header */
+cart-drawer .ms-drawer-top {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ms-line);
+  background: var(--ms-page);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+cart-drawer .ms-drawer-top__title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgb(37, 37, 37);
+  margin: 0;
+  line-height: 1;
+}
+
+cart-drawer .ms-drawer-top__close {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ms-soft);
+  color: #141414;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+cart-drawer .ms-drawer-top__close:hover {
+  background: #E5E5E5;
+  transform: scale(1.04);
+}
+
+cart-drawer .ms-drawer-top__close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* 3. Cart Body & Scrollable Container */
+cart-drawer .cart-drawer__body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: var(--ms-page) !important;
+}
+
+cart-drawer .ms-scroll-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ms-page);
+}
+
+cart-drawer .ms-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+cart-drawer .ms-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.16);
+  border-radius: 99px;
+}
+
+/* 4. Top Trust Announcement Marquee Strip */
+cart-drawer .mscart-strip {
+  background: var(--ms-deep);
+  color: var(--ms-on-deep);
+  overflow: hidden;
+  padding: 10px 0;
+  width: 100%;
+  user-select: none;
+}
+
+cart-drawer .mscart-strip__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: ms-marquee 26s linear infinite;
+}
+
+cart-drawer .mscart-strip:hover .mscart-strip__track {
+  animation-play-state: paused;
+}
+
+cart-drawer .mscart-strip__group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-strip__sep {
+  opacity: 0.45;
+  font-size: 10px;
+}
+
+@keyframes ms-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* 5. Content Shell & Hero Header */
+cart-drawer .ms-content {
+  padding: 24px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .ms-content {
+    padding: 20px 16px 28px;
+    gap: 20px;
+  }
+}
+
+cart-drawer .mscart-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ms-line);
+}
+
+cart-drawer .mscart-h1 {
+  margin: 0;
+  font-family: var(--ms-font) !important;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--ms-ink);
+  text-transform: none;
+}
+
+cart-drawer .mscart-h1 sup {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  vertical-align: super;
+  margin-left: 4px;
+  color: var(--ms-sub);
+}
+
+cart-drawer .mscart-hmeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+  margin-left: auto;
+}
+
+@media screen and (max-width: 520px) {
+  cart-drawer .mscart-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  cart-drawer .mscart-hmeta {
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 0;
+  }
+}
+
+cart-drawer .mscart-hmeta strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ms-ink);
+  line-height: 1.25;
+}
+
+cart-drawer .mscart-hmeta span {
+  font-size: 13px;
+  color: var(--ms-sub);
+  line-height: 1.35;
+}
+
+cart-drawer .mscart-hmeta a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ms-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 2px;
+}
+
+/* 6. Empty State */
+cart-drawer .mscart-empty {
+  padding: 20px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+cart-drawer .mscart-empty__text {
+  font-size: 18px;
+  color: var(--ms-sub);
+  margin: 0;
+  line-height: 1.4;
+}
+
+cart-drawer .mscart-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ms-ink);
+  color: #FFFFFF !important;
+  border-radius: 99px;
+  padding: 14px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+cart-drawer .mscart-empty__cta:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* 7. Last One In Stock Urgency Card */
+cart-drawer .mscart-hold {
+  background: var(--ms-accent-soft);
+  border: 1px solid rgba(224, 71, 47, 0.2);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+cart-drawer .mscart-hold__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+cart-drawer .mscart-hold__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ms-accent-ink);
+}
+
+cart-drawer .mscart-hold__title {
+  margin: 0;
+  font-family: var(--ms-font) !important;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ms-accent-ink);
+}
+
+cart-drawer .mscart-hold__timer {
+  background: var(--ms-accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+cart-drawer .mscart-hold__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #5C2218;
+}
+
+/* 8. Bag Section Header & Split Shipment Banner */
+cart-drawer .mscart-bag-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+cart-drawer .mscart-bag-head h2 {
+  margin: 0;
+  font-family: var(--ms-font) !important;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+}
+
+cart-drawer .mscart-bag-head span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ms-sub);
+}
+
+cart-drawer .mscart-split {
+  background: var(--ms-mint);
+  color: var(--ms-mint-ink);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+/* 9. Bag Items (Override legacy custom-cart.css card box styling) */
+cart-drawer cart-drawer-items {
+  display: block;
+  position: relative;
+  margin: 0 !important;
+}
+
+cart-drawer .cart-drawer__items {
+  display: flex;
+  flex-direction: column;
+}
+
+cart-drawer .cart-drawer .cart-item.ms-cart-item {
+  display: grid !important;
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  gap: 16px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 20px 0 !important;
+  border-bottom: 1px solid var(--ms-line) !important;
+  align-items: start !important;
+}
+
+cart-drawer .cart-drawer .cart-item.ms-cart-item:first-child {
+  padding-top: 12px !important;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .cart-drawer .cart-item.ms-cart-item {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 16px 0 !important;
+  }
+}
+
+cart-drawer .ms-cart-item__media {
+  width: 112px;
+  height: 112px;
+  background: var(--ms-card);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .ms-cart-item__media {
+    width: 88px;
+    height: 88px;
+    border-radius: 12px;
+  }
+}
+
+cart-drawer .ms-cart-item__media .media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1 !important;
+  background: transparent;
+}
+
+cart-drawer .ms-cart-item__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply;
+  padding: 6px;
+}
+
+cart-drawer .ms-cart-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+cart-drawer .ms-cart-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+cart-drawer .ms-cart-item__info {
+  min-width: 0;
+  flex: 1;
+}
+
+cart-drawer .mscart-brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-sub);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-name {
+  display: block;
+  font-family: var(--ms-font) !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+  text-decoration: none;
+  margin: 0 0 4px 0;
+}
+
+cart-drawer .mscart-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+cart-drawer .mscart-var {
+  font-size: 13.5px;
+  color: var(--ms-sub);
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+cart-drawer .mscart-var dl {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+cart-drawer .mscart-var dd {
+  margin: 0;
+}
+
+cart-drawer .mscart-price {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-price__now {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ms-ink);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-price__was {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ms-sub);
+  text-decoration: line-through;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+cart-drawer .mscart-off {
+  display: inline-block;
+  background: var(--ms-accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 6px;
+  padding: 3px 7px;
+  margin-top: 6px;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-eta {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ms-sub);
+}
+
+cart-drawer .mscart-eta .go {
+  color: var(--ms-green);
+  font-weight: 700;
+}
+
+cart-drawer .mscart-eta .slow {
+  color: var(--ms-accent-ink);
+  font-weight: 700;
+}
+
+cart-drawer .mscart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+/* Quantity Stepper Pill */
+cart-drawer .mscart-step {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--ms-line);
+  border-radius: 99px;
+  background: var(--ms-page);
+  height: 36px;
+  overflow: hidden;
+}
+
+cart-drawer .mscart-step quantity-input {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border: 0 !important;
+  min-height: 34px;
+}
+
+cart-drawer .mscart-step .quantity__wrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+cart-drawer .mscart-step .quantity__button {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ms-ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+cart-drawer .mscart-step .quantity__button:hover:not([disabled]) {
+  background: var(--ms-soft) !important;
+}
+
+cart-drawer .mscart-step .quantity__button[disabled],
+cart-drawer .mscart-step .quantity__button.is-disabled {
+  opacity: 0.25 !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+cart-drawer .mscart-step .quantity__button svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+cart-drawer .mscart-step .quantity__input {
+  width: 28px !important;
+  min-width: 24px !important;
+  height: 34px !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: center !important;
+  font-family: var(--ms-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--ms-ink) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+cart-drawer .mscart-step .quantity__input::-webkit-outer-spin-button,
+cart-drawer .mscart-step .quantity__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+cart-drawer .mscart-link {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--ms-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--ms-sub) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-link:hover {
+  color: var(--ms-ink) !important;
+}
+
+cart-drawer .mscart-link.is-saved {
+  color: var(--ms-green) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* 10. Editorial Dark Bestseller Upsell Banner */
+cart-drawer .cart-drawer__recommendations {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+cart-drawer .cart-drawer__recommendations .product-recommendations__body,
+cart-drawer .cart-drawer__recommendations .custom-cart-blocks {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+cart-drawer .mscart-banner {
+  background: var(--ms-deep);
+  color: var(--ms-on-deep);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  min-height: 240px;
+  position: relative;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .mscart-banner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
+cart-drawer .mscart-banner__media {
+  background: #F4F4F4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  position: relative;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .mscart-banner__media {
+    height: 190px;
+    padding: 14px;
+  }
+}
+
+cart-drawer .mscart-banner__media img {
+  width: 100%;
+  height: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+cart-drawer .mscart-banner__content {
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+cart-drawer .mscart-bney {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-bney__star {
+  color: var(--ms-gold);
+}
+
+cart-drawer .mscart-bney__sub {
+  color: var(--ms-on-deep-sub);
+}
+
+cart-drawer .mscart-bnt {
+  margin: 0;
+  font-family: var(--ms-font) !important;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ms-on-deep) !important;
+}
+
+cart-drawer .mscart-bnt a {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+cart-drawer .mscart-bnmeta {
+  font-size: 13.5px;
+  color: var(--ms-on-deep-sub);
+  margin: 0;
+  line-height: 1.35;
+}
+
+cart-drawer .mscart-bnprice {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-bn-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+cart-drawer .mscart-bnadd {
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 99px !important;
+  padding: 12px 22px !important;
+  font-family: var(--ms-font) !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+cart-drawer .mscart-bnadd:hover:not([disabled]) {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+cart-drawer .mscart-bnadd[disabled] {
+  opacity: 0.8;
+  cursor: default;
+}
+
+cart-drawer .mscart-bn-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+cart-drawer .mscart-bn-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+cart-drawer .mscart-bn-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+cart-drawer .mscart-bn-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 11. Summary Card (Order Summary, Savings, Delivery & Payment Selectors) */
+cart-drawer .mscart-sum {
+  background: var(--ms-card);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .mscart-sum {
+    padding: 20px 16px;
+    border-radius: 16px;
+    gap: 18px;
+  }
+}
+
+cart-drawer .mscart-sum__heading {
+  margin: 0;
+  font-family: var(--ms-font) !important;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+}
+
+/* Dark Savings Card */
+cart-drawer .mscart-save {
+  background: var(--ms-deep);
+  color: var(--ms-on-deep);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+cart-drawer .mscart-save__lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-on-deep-sub);
+}
+
+cart-drawer .mscart-save__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+cart-drawer .mscart-save__big {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-pct {
+  background: var(--ms-accent);
+  color: #FFFFFF;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+cart-drawer .mscart-save__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ms-on-deep-sub);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+}
+
+cart-drawer .mscart-save__row strong {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selector Groups (Delivery & Pay With) */
+cart-drawer .mscart-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+cart-drawer .mscart-group__lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ms-sub);
+}
+
+cart-drawer .mscart-pc {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--ms-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--ms-page);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: var(--ms-font) !important;
+}
+
+cart-drawer .mscart-pc[aria-pressed="true"] {
+  border-color: var(--ms-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+cart-drawer .mscart-pc__radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #C5C5C5;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s ease;
+}
+
+cart-drawer .mscart-pc[aria-pressed="true"] .mscart-pc__radio {
+  border-color: var(--ms-ink);
+  border-width: 5px;
+}
+
+cart-drawer .mscart-pc__title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ms-ink);
+  line-height: 1.25;
+}
+
+cart-drawer .mscart-pc__sub {
+  font-size: 12.5px;
+  color: var(--ms-sub);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+cart-drawer .mscart-pc__price {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ms-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Totals Rows */
+cart-drawer .mscart-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+cart-drawer .mscart-totals__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14.5px;
+  color: var(--ms-sub);
+  line-height: 1.35;
+}
+
+cart-drawer .mscart-totals__row strong {
+  color: var(--ms-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-totals__grand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #E2E2E2;
+  padding-top: 14px;
+  margin-top: 4px;
+}
+
+cart-drawer .mscart-totals__grand-left strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ms-ink);
+  line-height: 1.2;
+}
+
+cart-drawer .mscart-totals__grand-left small {
+  display: block;
+  font-size: 12px;
+  color: var(--ms-sub);
+  margin-top: 2px;
+}
+
+cart-drawer .mscart-totals__grand-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+cart-drawer .mscart-totals__amt {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--ms-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-totals__was-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+cart-drawer .mscart-totals__was {
+  font-size: 13px;
+  color: var(--ms-sub);
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+/* Primary Pill CTA Button */
+cart-drawer .mscart-cta {
+  width: 100%;
+  min-height: 52px;
+  padding: 16px 24px;
+  background: var(--ms-ink) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 99px !important;
+  font-family: var(--ms-font) !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+cart-drawer .mscart-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+cart-drawer .mscart-cta svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* 2-Column Trust Footer inside Summary */
+cart-drawer .mscart-bd {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #E2E2E2;
+}
+
+cart-drawer .mscart-bd__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+cart-drawer .mscart-bd__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--ms-line);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ms-ink);
+}
+
+cart-drawer .mscart-bd__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+cart-drawer .mscart-bd__text {
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ms-sub);
+}
+
+cart-drawer .mscart-bd__text strong {
+  display: block;
+  color: var(--ms-ink);
+  font-weight: 800;
+}
+
+/* 12. Pinned Bottom Checkout Bar */
+cart-drawer .mscart-mbar {
+  flex-shrink: 0;
+  background: var(--ms-page);
+  border-top: 1px solid var(--ms-line);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+  z-index: 6;
+}
+
+@media screen and (max-width: 640px) {
+  cart-drawer .mscart-mbar {
+    padding: 12px 16px;
+  }
+}
+
+cart-drawer .mscart-mbar__left small {
+  display: block;
+  font-size: 11px;
+  color: var(--ms-sub);
+  line-height: 1.25;
+}
+
+cart-drawer .mscart-mbar__total {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--ms-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+cart-drawer .mscart-cta--sm {
+  width: auto !important;
+  min-height: 46px !important;
+  padding: 12px 24px !important;
+  font-size: 14.5px !important;
+  white-space: nowrap;
+}

@@ -1,5 +1,5 @@
 {%- comment -%}
-  Renders cart drawer
+  Renders Mainstreet-inspired Cart Drawer for Unmatched Supply
 
   Usage:
   {%- render 'cart-drawer' -%}
@@ -8,189 +8,354 @@
 {{- 'component-cart-drawer.aio.min.css' | asset_url | stylesheet_tag -}}
 {{- 'component-cart.aio.min.css' | asset_url | stylesheet_tag -}}
 {{- 'custom-cart.css' | asset_url | stylesheet_tag -}}
+{{- 'ms-cart-drawer.css' | asset_url | stylesheet_tag -}}
 
 {% if template.name != 'cart' %}
   <script src="{{- 'cart.js' | asset_url -}}" defer="defer"></script>
 {% endif %}
-<script src="{{- 'cart-info-bar-slider.js' | asset_url -}}" defer="defer"></script>
 
-<style>
-  /* Forcibly hide the duplicated price element on the right side of the cart drawer */
-  .cart-drawer .cart-item__actions--price {
-    display: none !important;
-  }
-</style>
+{%- liquid
+  assign has_instant_ship = false
+  assign has_sourced = false
+  assign urgent_item_title = ''
+  assign total_compare_at = 0
 
-{%- style -%}
-  cart-drawer .cart-item .media {
-    aspect-ratio: {{ section.settings.card_media_aspect_ratio }};
-  }
-{%- endstyle -%}
+  for line_item in cart.items
+    assign item_instant = false
+    if line_item.product.metafields.custom.instant_ship == true or line_item.product.metafields.custom.instant_ship.value == true or line_item.product.metafields.custom.instant_ship == 'true' or line_item.product.metafields.custom.instant_ship.value == 'true'
+      assign item_instant = true
+    endif
+    assign vt_lc = line_item.variant.title | downcase
+    if vt_lc contains 'instant' or vt_lc contains 'same day' or vt_lc contains '24 hour'
+      assign item_instant = true
+    endif
+
+    if item_instant
+      assign has_instant_ship = true
+    else
+      assign has_sourced = true
+    endif
+
+    if urgent_item_title == '' and line_item.variant.inventory_management == 'shopify' and line_item.variant.inventory_quantity == 1
+      assign urgent_item_title = line_item.product.title
+    endif
+
+    assign item_orig_unit = line_item.original_price
+    if line_item.variant.compare_at_price > line_item.variant.price and line_item.variant.compare_at_price > item_orig_unit
+      assign item_orig_unit = line_item.variant.compare_at_price
+    endif
+    assign item_orig_line = item_orig_unit | times: line_item.quantity
+    assign total_compare_at = total_compare_at | plus: item_orig_line
+  endfor
+
+  assign total_savings = 0
+  assign savings_pct = 0
+  if total_compare_at > cart.total_price
+    assign total_savings = total_compare_at | minus: cart.total_price
+    assign savings_pct = total_savings | times: 100 | divided_by: total_compare_at
+  endif
+
+  assign std_shipping_fee = 24900
+  if cart.total_price >= 1499900
+    assign std_shipping_fee = 0
+  endif
+  assign exp_shipping_fee = 149900
+  assign initial_grand_total = cart.total_price | plus: std_shipping_fee
+-%}
 
 <cart-drawer>
   <div class="color-{{ settings.color_scheme_for_drawers }} gradient">
     <div class="cart-drawer" id="{{- section.id -}}">
-
-      <div class="cart-drawer__inner"
+      <div
+        class="cart-drawer__inner"
         role="dialog"
         aria-modal="true"
         aria-label="{{- 'cart.title' | t -}}"
         tabindex="-1"
       >
-        {%- if section.blocks.size > 0 -%}
-        <cart-drawer-info-slider class="cart-drawer__information-bar">
-          <div class="swiper cart-drawer__swiper">
-            <div class="swiper-wrapper">
-              {%- for block in section.blocks -%}
-                {% if block.settings.title != blank %}
-                <div class="swiper-slide">
-                  <div class="cart-drawer__information-bar-content">
-                    {%- if block.settings.icon != blank or block.settings.custom_icon != blank -%}
-                      <div class="cart-drawer__info-icon icon">
-                      {% liquid
-                        assign icon_alt = block.settings.title | default: nil
-                        if block.settings.custom_icon
-                          echo block.settings.custom_icon | image_url: width: 24 | image_tag: alt: icon_alt
-                        elsif block.settings.icon != blank
-                          render 'icon', icon_name: block.settings.icon
-                        endif
-                      %}
+        <div class="ms-drawer-top">
+          <p class="ms-drawer-top__title">Your Bag</p>
+          <button
+            class="ms-drawer-top__close"
+            type="button"
+            onclick="this.closest('cart-drawer').close()"
+            aria-label="Close bag"
+            data-drawer-close
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="cart-drawer__body mscart"
+          id="CartDrawer-Body"
+          data-cart-body
+          data-subtotal="{{ cart.total_price }}"
+          data-compare-total="{{ total_compare_at }}"
+          data-savings="{{ total_savings }}"
+          data-std-fee="{{ std_shipping_fee }}"
+          data-exp-fee="{{ exp_shipping_fee }}"
+          data-has-instant="{{ has_instant_ship }}"
+          data-has-sourced="{{ has_sourced }}"
+        >
+          <div class="ms-scroll-area">
+            <div class="mscart-strip" aria-hidden="true">
+              <div class="mscart-strip__track">
+                <div class="mscart-strip__group">
+                  <span>Every Item Authenticated Before It Ships</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>24H Instant Ship On Ready Stock</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>All Prices Include Taxes</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>0% EMI Available Up To 3 Months</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                </div>
+                <div class="mscart-strip__group">
+                  <span>Every Item Authenticated Before It Ships</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>24H Instant Ship On Ready Stock</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>All Prices Include Taxes</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                  <span>0% EMI Available Up To 3 Months</span>
+                  <span class="mscart-strip__sep">&starf;</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ms-content">
+              <div class="mscart-hero">
+                <h1 class="mscart-h1">
+                  Your Cart<sup>({{- cart.item_count -}})</sup>
+                </h1>
+
+                <div class="mscart-hmeta">
+                  {%- if cart != empty -%}
+                    <strong>Arriving From <span data-ms-hero-date>Soon</span></strong>
+                  {%- endif -%}
+                  <span>Every Item Authenticated By Hand Before It Ships.</span>
+                  <a
+                    href="{{- section.settings.button_url | default: routes.all_products_collection_url -}}"
+                    onclick="var cd=this.closest('cart-drawer');if(cd)cd.close();"
+                  >
+                    Continue Shopping
+                  </a>
+                </div>
+              </div>
+
+              {%- if cart == empty -%}
+                <div class="mscart-empty">
+                  <p class="mscart-empty__text">Your Cart Is Empty.</p>
+                  <a
+                    href="{{- section.settings.button_url | default: routes.all_products_collection_url -}}"
+                    class="mscart-empty__cta"
+                    onclick="var cd=this.closest('cart-drawer');if(cd)cd.close();"
+                  >
+                    Start Shopping
+                  </a>
+                </div>
+              {%- else -%}
+                {%- if urgent_item_title != blank -%}
+                  <div class="mscart-hold" role="status">
+                    <div class="mscart-hold__head">
+                      <div class="mscart-hold__title-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <h3 class="mscart-hold__title">Last One In Stock</h3>
                       </div>
-                    {%- endif -%}
-                    {%- if block.settings.title -%}
-                      <p>{{ block.settings.title }}</p>
-                    {%- endif -%}
-                  </div>
-                </div>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          </div>
-        </cart-drawer-info-slider>
-        {%- endif -%}
-        <div class="cart-drawer__head">
-          <p class="cart-drawer__title h4">
-            {{- 'cart.title' | t -}}
-            <span class="cart-drawer__title-counter">{{- cart.item_count -}}</span>
-          </p>
-          <button class="cart-drawer__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{- 'theme.actions.close' | t -}}" data-drawer-close>{%- render 'icon', icon_name: 'theme-close' -%}</button>
-        </div>
-        <div class="cart-drawer__top">
-          {%- render 'shipping-bar', class: 'cart-drawer__bar' -%}
-        </div>
-        <div class="cart-drawer__body" id="CartDrawer-Body" data-cart-body>
-          {%- if cart == empty -%}
-            {%- liquid
-              assign cart_empty_title = "cart.empty_title_html" | t
-              assign cart_empty_subtitle = "cart.empty_subtitle" | t
-              assign cart_empty_button_label = "cart.empty_button_label" | t
-             -%}
-            <div class="cart-drawer__empty">
-                <h2 class="cart-drawer__empty-text">
-                  {{- cart_empty_title -}}
-                </h2>
-                <span class="cart-drawer__empty-desc">{{ cart_empty_subtitle }}</span>
-              {%- liquid
-                if section.settings.button_url != blank
-                  assign value = cart_empty_button_label
-                  render 'button', type: 'link', href: section.settings.button_url, value: value, style: 'solid', fullwidth: false, class: 'button', button_style: 'button--outlined'
-                  assign value = nil
-                endif
-              -%}
-            </div>
-          {%- else -%}
-            <div class="cart-drawer__main">
-              <cart-drawer-items class="cart-drawer-items {% if recommendations.products_count == 0 %}cart-drawer-items__full{% endif %}">
-                <div class="cart-drawer__spinner">
-                  {%- render 'loading-spinner' -%}
-                </div>
-                <form
-                  action="{{- routes.cart_url -}}"
-                  id="CartDrawer-Form"
-                  class="cart-drawer__form"
-                  method="post"
-                >
-                  <div class="cart-drawer__contents" id="CartDrawer-CartItems">
-                    <div class="cart-drawer__items">
-                      {%- for line_item in cart.items -%}
-                        {%- render 'line-item', line_item: line_item -%}
-                      {%- endfor -%}
+                      <span class="mscart-hold__timer" data-ms-hold-timer>10:00</span>
                     </div>
+                    <p class="mscart-hold__desc">
+                      Check out in the next 10 minutes to get the {{ urgent_item_title | escape }} before someone else does.
+                    </p>
+                  </div>
+                {%- endif -%}
+
+                <section aria-label="In Your Bag">
+                  <div class="mscart-bag-head">
+                    <h2>In Your Bag</h2>
+                    <span>{{- cart.item_count }} {{ cart.item_count | pluralize: 'Item', 'Items' -}}</span>
                   </div>
 
-                  <div class="custom-cart-blocks">
+                  {%- if has_instant_ship and has_sourced -%}
+                    <div class="mscart-split">
+                      This order arrives in two parts. Instant Ship items dispatch within 24 hours; sourced items arrive in 7&ndash;11 business days.
+                    </div>
+                  {%- endif -%}
 
-                    {%- for block in section.blocks -%}
-                      {%- if block.type == 'coupon' -%}
-                        <div class="custom-cart-block coupons-block" {{ block.shopify_attributes }}>
-                          <div class="coupon-available">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                            <span>{{ block.settings.title }}</span>
-                            <span class="chevron-right">›</span>
-                          </div>
-                          <div class="coupon-more">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#228b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                            <span>{{ block.settings.more_offers_text }}</span>
-                            <span class="view-all">{{ block.settings.view_all_text }}</span>
-                          </div>
+                  <cart-drawer-items class="cart-drawer-items">
+                    <div class="cart-drawer__spinner">
+                      {%- render 'loading-spinner' -%}
+                    </div>
+                    <form
+                      action="{{- routes.cart_url -}}"
+                      id="CartDrawer-Form"
+                      class="cart-drawer__form"
+                      method="post"
+                    >
+                      <div class="cart-drawer__contents" id="CartDrawer-CartItems">
+                        <div class="cart-drawer__items">
+                          {%- for line_item in cart.items -%}
+                            {%- render 'line-item', line_item: line_item -%}
+                          {%- endfor -%}
                         </div>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </div>
-                </form>
-              </cart-drawer-items>
-              {%- if settings.enable_cart_upsell -%}
-                {%- render 'product-recommendations', area: 'cart-drawer', class: 'cart-drawer__recommendations', product_id: cart.items[0].product_id, intent: 'related' -%}
-              {%- endif -%}
-            </div>
-
-            <div class="cart-drawer__bottom">
-              <div class="cart-drawer__summary">
-                <form
-                  action="javascript:void(0);"
-                  id="CartDrawer-FormSummary"
-                  class="cart-drawer__form-summary"
-                  method="dialog"
-                  onsubmit="event.preventDefault(); if (window.handleSrCheckout) { window.handleSrCheckout(event); } return false;"
-                >
-                  <div id="cart-summary">
-                    <div class="cart-drawer__summary-total-wrapper">
-                      <div class="cart-drawer__estimated-total">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                        <span class="estimated-text">Estimated total</span>
                       </div>
-                      <div class="cart-drawer__total-amount">
-                        <div class="cart-drawer__prices-wrapper">
-                          {%- if cart.original_total_price > cart.total_price -%}
-                            <s class="cart-drawer__original-price">{{ cart.original_total_price | money }}</s>
-                          {%- endif -%}
-                          <span class="cart-drawer__total-price" data-cart-total-price="{{- cart.total_price -}}">
-                            {{- cart.total_price | money -}}
-                          </span>
-                          <svg class="icon icon-chevron-up" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="18 15 12 9 6 15"></polyline></svg>
-                        </div>
-                        {%- if cart.original_total_price > cart.total_price -%}
-                          <div class="cart-drawer__saved-text">You saved {{ cart.original_total_price | minus: cart.total_price | money }}!</div>
+                    </form>
+                  </cart-drawer-items>
+                </section>
+
+                {%- if settings.enable_cart_upsell -%}
+                  {%- render 'product-recommendations', area: 'cart-drawer', class: 'cart-drawer__recommendations', product_id: cart.items[0].product_id, intent: 'related' -%}
+                {%- endif -%}
+
+                <aside class="mscart-sum" aria-label="Order Summary">
+                  <h2 class="mscart-sum__heading">Summary</h2>
+
+                  {%- if total_savings > 0 -%}
+                    <div class="mscart-save">
+                      <span class="mscart-save__lbl">You&rsquo;re Saving</span>
+                      <div class="mscart-save__main">
+                        <span class="mscart-save__big" data-ms-savings-amt>{{- total_savings | money -}}</span>
+                        {%- if savings_pct > 0 -%}
+                          <span class="mscart-pct" data-ms-savings-pct>{{- savings_pct -}}% Off</span>
                         {%- endif -%}
                       </div>
+                      <div class="mscart-save__row">
+                        <span>Below Retail Price</span>
+                        <strong>{{- total_savings | money -}}</strong>
+                      </div>
                     </div>
-                    {%- if cart.cart_level_discount_applications.size > 0 -%}
-                      <ul class="cart-drawer__summary-discounts list-unstyled" role="list" aria-label="{{- 'customer.order.discount' | t -}}">
-                        {%- for discount in cart.cart_level_discount_applications -%}
-                          <li>
-                            {%- render 'icon', icon_name: 'theme-sale-tag' -%}
-                            <span>
-                              {{ discount.title }}
-                              (-{{ discount.total_allocated_amount | money }})
-                            </span>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
-                    {%- endif -%}
-                    <div class="cart-drawer__summary-actions">
+                  {%- endif -%}
+
+                  <div class="mscart-group" role="group" aria-label="Delivery options">
+                    <span class="mscart-group__lbl">Delivery</span>
+
+                    <button
+                      type="button"
+                      class="mscart-pc js-ms-delivery-opt"
+                      data-delivery-mode="standard"
+                      aria-pressed="true"
+                    >
+                      <span class="mscart-pc__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="mscart-pc__title" style="display:block;">Standard Delivery</span>
+                        <span class="mscart-pc__sub" style="display:block;">Delivered By <span data-ms-std-date>7&ndash;11 Days</span></span>
+                      </span>
+                      <span class="mscart-pc__price">
+                        {%- if std_shipping_fee == 0 -%}Free{%- else -%}{{ std_shipping_fee | money }}{%- endif -%}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="mscart-pc js-ms-delivery-opt"
+                      data-delivery-mode="express"
+                      aria-pressed="false"
+                    >
+                      <span class="mscart-pc__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="mscart-pc__title" style="display:block;">Express Delivery</span>
+                        <span class="mscart-pc__sub" style="display:block;">Priority Dispatch &middot; Delivered By <span data-ms-exp-date>2&ndash;3 Days</span></span>
+                      </span>
+                      <span class="mscart-pc__price">{{- exp_shipping_fee | money -}}</span>
+                    </button>
+                  </div>
+
+                  <div class="mscart-group" role="group" aria-label="Payment method">
+                    <span class="mscart-group__lbl">Pay With</span>
+
+                    <button
+                      type="button"
+                      class="mscart-pc js-ms-payment-opt"
+                      data-payment-mode="online"
+                      aria-pressed="true"
+                    >
+                      <span class="mscart-pc__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="mscart-pc__title" style="display:block;">Pay Online</span>
+                        <span class="mscart-pc__sub" style="display:block;" data-ms-online-sub>
+                          UPI, Cards, Netbanking{% if cart.total_price >= 300000 %} &middot; 0% EMI Available{% endif %}
+                        </span>
+                      </span>
+                      <span class="mscart-pc__price" data-ms-pay-online-price>{{- initial_grand_total | money -}}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="mscart-pc js-ms-payment-opt"
+                      data-payment-mode="cod"
+                      aria-pressed="false"
+                    >
+                      <span class="mscart-pc__radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="mscart-pc__title" style="display:block;">Cash On Delivery</span>
+                        <span class="mscart-pc__sub" style="display:block;">Pay When It Arrives</span>
+                      </span>
+                      <span class="mscart-pc__price" data-ms-pay-cod-price>{{- initial_grand_total | money -}}</span>
+                    </button>
+                  </div>
+
+                  <form
+                    action="javascript:void(0);"
+                    id="CartDrawer-FormSummary"
+                    class="cart-drawer__form-summary"
+                    method="dialog"
+                    onsubmit="event.preventDefault(); if (window.handleSrCheckout) { window.handleSrCheckout(event); } return false;"
+                  >
+                    <div id="cart-summary">
+                      <div class="mscart-totals">
+                        <div class="mscart-totals__row">
+                          <span>Subtotal</span>
+                          <strong class="cart-drawer__total-price" data-cart-total-price="{{- cart.total_price -}}">
+                            {{- cart.total_price | money -}}
+                          </strong>
+                        </div>
+
+                        <div class="mscart-totals__row">
+                          <span data-ms-shipping-label>Standard Shipping</span>
+                          <strong data-ms-shipping-val>
+                            {%- if std_shipping_fee == 0 -%}Free{%- else -%}{{ std_shipping_fee | money }}{%- endif -%}
+                          </strong>
+                        </div>
+
+                        {%- if cart.cart_level_discount_applications.size > 0 -%}
+                          {%- for discount in cart.cart_level_discount_applications -%}
+                            <div class="mscart-totals__row" style="color: var(--ms-green);">
+                              <span>Discount ({{- discount.title | escape -}})</span>
+                              <strong style="color: var(--ms-green);">-{{- discount.total_allocated_amount | money -}}</strong>
+                            </div>
+                          {%- endfor -%}
+                        {%- endif -%}
+
+                        <div class="mscart-totals__grand">
+                          <div class="mscart-totals__grand-left">
+                            <strong>Total</strong>
+                            <small>Incl. Of All Taxes</small>
+                          </div>
+
+                          <div class="mscart-totals__grand-right">
+                            <span class="mscart-totals__amt" data-ms-grand-total>{{- initial_grand_total | money -}}</span>
+                            {%- if total_savings > 0 -%}
+                              <div class="mscart-totals__was-wrap">
+                                <s class="mscart-totals__was" data-ms-grand-was>{{- total_compare_at | plus: std_shipping_fee | money -}}</s>
+                                {%- if savings_pct > 0 -%}
+                                  <span class="mscart-pct" data-ms-grand-pct>{{- savings_pct -}}% Off</span>
+                                {%- endif -%}
+                              </div>
+                            {%- endif -%}
+                          </div>
+                        </div>
+                      </div>
+
                       {%- if settings.show_cart_terms == 'both' or settings.show_cart_terms == 'cart_drawer' -%}
                         {%- assign terms_text = settings.cart_terms | replace: '<p>', '' | replace: '</p>', '' -%}
-                        <div class="cart-drawer__terms">
+                        <div class="cart-drawer__terms" style="margin-top: 14px;">
                           <div class="checkbox checkbox--plain">
                             <input type="checkbox" name="terms" required id="Terms-Conditions">
                             <label for="Terms-Conditions">
@@ -199,34 +364,73 @@
                           </div>
                         </div>
                       {%- endif -%}
-                      <div class="cart-drawer__action-buttons custom-checkout-wrapper">
+
+                      <div class="cart-drawer__action-buttons custom-checkout-wrapper" style="margin-top: 18px; display: block;">
                         <div class="shiprocket-headless" data-type="mini-cart" style="display:none !important;"></div>
-                        <button type="button" class="button button--solid button--full-width custom-checkout-btn" onclick="event.preventDefault(); if (window.handleSrCheckout) { window.handleSrCheckout(event); } return false;">
-                          <span class="checkout-text">Checkout</span>
-                          <span class="checkout-icons">
-                            <svg viewBox="0 0 24 24" width="24" height="24" style="background:#fff;border-radius:50%;padding:2px;"><circle cx="12" cy="12" r="10" fill="#00baf2"/><text x="12" y="16" font-size="10" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">Pay</text></svg>
-                            <svg viewBox="0 0 24 24" width="24" height="24" style="background:#fff;border-radius:50%;padding:2px;"><circle cx="12" cy="12" r="10" fill="#5f259f"/><text x="12" y="16" font-size="10" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">Pe</text></svg>
-                            <svg viewBox="0 0 24 24" width="24" height="24" style="background:#fff;border-radius:50%;padding:2px;"><circle cx="12" cy="12" r="10" fill="#ffffff"/><path d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M15 11H9V13H12V15H9V17H15V15H11V13H15V11Z" fill="#ea4335"/></svg>
-                          </span>
+                        <button
+                          type="button"
+                          class="mscart-cta custom-checkout-btn"
+                          onclick="event.preventDefault(); if (window.handleSrCheckout) { window.handleSrCheckout(event); } return false;"
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                          </svg>
+                          <span>Secure Checkout</span>
                         </button>
                       </div>
                     </div>
+                  </form>
+
+                  <div class="mscart-bd">
+                    <div class="mscart-bd__item">
+                      <span class="mscart-bd__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                          <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                      </span>
+                      <span class="mscart-bd__text">
+                        <strong>100% Authentic</strong>
+                        Checked By Hand
+                      </span>
+                    </div>
+
+                    <div class="mscart-bd__item">
+                      <span class="mscart-bd__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                          <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                      </span>
+                      <span class="mscart-bd__text">
+                        <strong>Secure Payments</strong>
+                        UPI &middot; Cards &middot; EMI
+                      </span>
+                    </div>
                   </div>
-                </form>
-                <script>
-                  (function() {
-                    var f = document.getElementById('CartDrawer-FormSummary');
-                    if (f) {
-                      f.submit = function() {
-                        if (window.handleSrCheckout) {
-                          window.handleSrCheckout();
-                        }
-                        return false;
-                      };
-                    }
-                  })();
-                </script>
+                </aside>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if cart != empty -%}
+            <div class="mscart-mbar">
+              <div class="mscart-mbar__left">
+                <small>Total &middot; Incl. Of All Taxes</small>
+                <div class="mscart-mbar__total" data-ms-sticky-total>{{- initial_grand_total | money -}}</div>
               </div>
+              <button
+                type="button"
+                class="mscart-cta mscart-cta--sm custom-checkout-btn"
+                onclick="event.preventDefault(); if (window.handleSrCheckout) { window.handleSrCheckout(event); } return false;"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Checkout</span>
+              </button>
             </div>
           {%- endif -%}
         </div>

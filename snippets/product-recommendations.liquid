@@ -26,51 +26,98 @@
     <div class="product-recommendations__items {% if area != 'cart-drawer' %}swiper-wrapper{% else %}custom-cart-blocks{% endif %}" data-recommendations>
       {%- if recommendations.performed and recommendations.products_count > 0 -%}
         {%- if area == 'cart-drawer' -%}
-          <div class="custom-cart-block bestseller-slider-container">
-            <div class="bestseller-header">
-              <h3>Suggested Products</h3>
-            </div>
-            <div class="swiper product-recommendations__body">
-              <div class="swiper-wrapper bestseller-wrapper">
-                {%- for recommendation in recommendations.products limit: 8 -%}
-                  {%- if recommendation.id == product_id or recommendation.handle == product_id -%}{%- continue -%}{%- endif -%}
-                  {%- assign is_single_variant = false -%}
-                  {%- if recommendation.has_only_default_variant or recommendation.variants.size == 1 -%}
-                    {%- assign is_single_variant = true -%}
-                  {%- endif -%}
-                  <div class="swiper-slide bestseller-slide">
-                    <div class="bestseller-card">
-                      <div class="bestseller-card-top">
-                        <div class="bestseller-image">
-                          {%- if recommendation.featured_image -%}
-                            {%- render 'image', image: recommendation.featured_image, alt: recommendation.featured_image.alt, width: 80, height: 80 -%}
-                          {%- endif -%}
-                        </div>
-                        <div class="bestseller-info">
-                          <p class="title"><a href="{{ recommendation.url }}" style="text-decoration: none; color: inherit;">{{ recommendation.title }}</a></p>
-                          <p class="price"><strong>{{ recommendation.price_min | money }}</strong></p>
-                          {%- unless is_single_variant -%}
-                            <p class="variant-count" style="font-size: 1.05rem; color: #777; margin: 2px 0 0 0;">{{ recommendation.variants.size }} options</p>
-                          {%- endunless -%}
-                        </div>
+          {%- liquid
+            assign cart_product_ids_str = '|'
+            for item in cart.items
+              assign cart_product_ids_str = cart_product_ids_str | append: item.product_id | append: '|'
+            endfor
+            assign valid_rec_count = 0
+            for rec in recommendations.products limit: 8
+              assign rec_token = '|' | append: rec.id | append: '|'
+              unless cart_product_ids_str contains rec_token
+                if rec.available
+                  assign valid_rec_count = valid_rec_count | plus: 1
+                endif
+              endunless
+            endfor
+          -%}
+          {%- if valid_rec_count > 0 -%}
+            <section class="mscart-banner-wrap" role="region" aria-label="Bestseller">
+              {%- assign slide_idx = 0 -%}
+              {%- for recommendation in recommendations.products limit: 8 -%}
+                {%- assign rec_token = '|' | append: recommendation.id | append: '|' -%}
+                {%- if cart_product_ids_str contains rec_token or recommendation.available == false -%}{%- continue -%}{%- endif -%}
+                {%- assign is_single_variant = false -%}
+                {%- if recommendation.has_only_default_variant or recommendation.variants.size == 1 -%}
+                  {%- assign is_single_variant = true -%}
+                {%- endif -%}
+                <div
+                  class="mscart-banner{% unless slide_idx == 0 %} hidden{% endunless %}"
+                  data-ms-banner-slide="{{ slide_idx }}"
+                >
+                  <div class="mscart-banner__media">
+                    {%- if recommendation.featured_image -%}
+                      {%- render 'image', image: recommendation.featured_image, alt: recommendation.featured_image.alt, width: 600 -%}
+                    {%- endif -%}
+                  </div>
+                  <div class="mscart-banner__content">
+                    <div>
+                      <div class="mscart-bney">
+                        <span class="mscart-bney__star">&starf; Bestseller</span>
+                        <span class="mscart-bney__sub">Picked For You</span>
                       </div>
-                      {%- if is_single_variant -%}
-                        <button type="button" class="custom-add-btn carousel-add-btn js-cart-quick-add-btn" data-variant-id="{{ recommendation.first_available_variant.id }}" data-product-url="{{ recommendation.url }}" aria-label="Add to cart">
-                          <span>+</span>
-                        </button>
-                      {%- else -%}
-                        <button type="button" class="custom-add-btn carousel-add-btn quick-cart-drawer__trigger quick-cart-drawer__trigger--recommendations js-cart-quick-add-btn" data-variant-id="{{ recommendation.first_available_variant.id }}" data-has-multiple-variants="true" data-product-url="{{ recommendation.url }}" aria-controls="quick-cart-drawer" aria-label="Select options">
-                          <span>+</span>
-                        </button>
-                      {%- endif -%}
+                      <h2 class="mscart-bnt">
+                        <a href="{{ recommendation.url }}">{{ recommendation.title | escape }}</a>
+                      </h2>
+                      <p class="mscart-bnmeta">
+                        {%- if recommendation.vendor != blank -%}{{ recommendation.vendor | escape }}{%- else -%}Unmatched Supply{%- endif -%}
+                        {%- unless is_single_variant -%} &middot; {{ recommendation.variants.size }} Sizes Available{%- endunless -%}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div class="mscart-bnprice">{{ recommendation.price_min | money }}</div>
+                      <div class="mscart-bn-actions">
+                        {%- if is_single_variant -%}
+                          <button
+                            type="button"
+                            class="mscart-bnadd js-cart-quick-add-btn"
+                            data-variant-id="{{ recommendation.first_available_variant.id }}"
+                            data-product-url="{{ recommendation.url }}"
+                          >
+                            Add To Cart
+                          </button>
+                        {%- else -%}
+                          <button
+                            type="button"
+                            class="mscart-bnadd quick-cart-drawer__trigger quick-cart-drawer__trigger--recommendations js-cart-quick-add-btn"
+                            data-variant-id="{{ recommendation.first_available_variant.id }}"
+                            data-has-multiple-variants="true"
+                            data-product-url="{{ recommendation.url }}"
+                            aria-controls="quick-cart-drawer"
+                          >
+                            Select Size
+                          </button>
+                        {%- endif -%}
+
+                        {%- if valid_rec_count > 1 -%}
+                          <div class="mscart-bn-nav">
+                            <button type="button" class="mscart-bn-arrow js-ms-banner-prev" aria-label="Previous recommendation">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button type="button" class="mscart-bn-arrow js-ms-banner-next" aria-label="Next recommendation">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                          </div>
+                        {%- endif -%}
+                      </div>
                     </div>
                   </div>
-                {%- endfor -%}
-              </div>
-              <div class="swiper-button-next"></div>
-              <div class="swiper-button-prev"></div>
-            </div>
-          </div>
+                </div>
+                {%- assign slide_idx = slide_idx | plus: 1 -%}
+              {%- endfor -%}
+            </section>
+          {%- endif -%}
         {%- else -%}
           {%- for recommendation in recommendations.products limit: product_recommendations_limit -%}
 
