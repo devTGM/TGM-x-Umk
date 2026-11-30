@@ -43,6 +43,7 @@
             </button>
           </div>
           <div class="quick-cart-drawer__main"></div>
+          <div class="quick-cart-drawer__footer"></div>
         </div>
         <div class="quick-cart-drawer__backdrop" onclick="window.closeQuickCartDrawer && window.closeQuickCartDrawer(event)"></div>
       `;
@@ -82,12 +83,29 @@
       });
     }
 
+    mountFooterForm(form) {
+      const blocks = this.querySelector(".quick-cart-drawer__blocks");
+      if (!blocks) return;
+      let footer = blocks.querySelector(".quick-cart-drawer__footer");
+      if (!footer) {
+        footer = document.createElement("div");
+        footer.className = "quick-cart-drawer__footer";
+        blocks.appendChild(footer);
+      }
+      footer.innerHTML = "";
+      if (form) {
+        footer.appendChild(form);
+      }
+    }
+
     open() {
       if (window.initFastrr) window.initFastrr();
       this.toggleState = true;
       this.style.display = "flex";
       document.body.classList.add("overflow-hidden");
       this.classList.add("is--open");
+      const main = this.querySelector(".quick-cart-drawer__main");
+      if (main) main.scrollTop = 0;
       const blocks = this.querySelector(".quick-cart-drawer__blocks");
       blocks?.setAttribute("tabindex", "0");
       this.dispatchEvent(new Event("opened", { bubbles: true }));
@@ -262,9 +280,11 @@
       }
 
       // Handle Variant Clicks
-      const formIdInput = main.querySelector("input[name='id']");
-      const submitBtn = main.querySelector("button.product-card__submit-btn");
-      const priceEl = main.querySelector(".product__price");
+      const form = main.querySelector("form.product-card__add-to-cart--form");
+      const formIdInput = form?.querySelector("input[name='id']");
+      const submitBtn = form?.querySelector("button.product-card__submit-btn");
+      const qtyInput = form?.querySelector("input.quantity__input");
+      const priceEl = main.querySelector(".quick-cart-product-price, .product__price");
 
       const updateSelectedVariant = () => {
         const selectedOpts = [];
@@ -310,15 +330,14 @@
       });
 
       // Quantity controls
-      const qtyInput = main.querySelector("input.quantity__input");
-      main.querySelector(".quantity__button[name='decrement']")?.addEventListener("click", (e) => {
+      form?.querySelector(".quantity__button[name='decrement']")?.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         if (!qtyInput) return;
         let v = parseInt(qtyInput.value, 10) || 1;
         qtyInput.value = Math.max(1, v - 1);
       });
-      main.querySelector(".quantity__button[name='increment']")?.addEventListener("click", (e) => {
+      form?.querySelector(".quantity__button[name='increment']")?.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
         if (!qtyInput) return;
@@ -328,7 +347,6 @@
 
       // Form Submit
       let isSubmittingJson = false;
-      const form = main.querySelector("form.product-card__add-to-cart--form");
       form?.addEventListener("submit", async (evt) => {
         evt.preventDefault();
         evt.stopImmediatePropagation();
@@ -385,6 +403,7 @@
         }
       });
 
+      this.mountFooterForm(form);
       this.open();
     }
 
@@ -507,14 +526,14 @@
               });
 
               // Handle quantity buttons
-              main.querySelector(".quantity__button[name='decrement']")?.addEventListener("click", (e) => {
+              form?.querySelector(".quantity__button[name='decrement']")?.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 if (!qtyInput) return;
                 let v = parseInt(qtyInput.value, 10) || 1;
                 qtyInput.value = Math.max(1, v - 1);
               });
-              main.querySelector(".quantity__button[name='increment']")?.addEventListener("click", (e) => {
+              form?.querySelector(".quantity__button[name='increment']")?.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 if (!qtyInput) return;
@@ -580,6 +599,7 @@
                 }
               });
 
+              this.mountFooterForm(form);
               this.open();
               loaded = true;
             }
