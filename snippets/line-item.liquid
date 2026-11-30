@@ -286,19 +286,6 @@
 
       {{ discounts_list }}
 
-      <div class="mscart-eta">
-        {%- if is_pre_order -%}
-          <span class="slow">Pre-Order</span>
-          <span> &middot; 14 Business Days to Source, Ships in 2 Days</span>
-        {%- elsif is_instant_ship -%}
-          <span class="go">Instant Ship</span>
-          <span> &middot; Ships Within 24 Hours</span>
-        {%- else -%}
-          <span class="slow">Standard Dispatch</span>
-          <span> &middot; 14 Business Days &middot; Authenticated at Mumbai Hub</span>
-        {%- endif -%}
-      </div>
-
       <p class="cart-item__error color-red" role="alert" data-line-item-error data-line="{{- line_item_index -}}"></p>
 
       <div class="mscart-controls">
