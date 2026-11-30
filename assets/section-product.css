@@ -189,18 +189,22 @@
 }
 
 @media screen and (max-width: 749px) {
+  .product__price-row {
+    gap: 0.8rem !important;
+    flex-wrap: wrap !important;
+  }
   .product__price-row ins,
   .product__price-row ins ins,
   .product__price-row .price-item--sale,
   .product__price-row .price__regular span {
-    font-size: 2.2rem !important;
+    font-size: 2.1rem !important;
   }
   .product__price-row s,
   .product__price-row .price-item--regular {
-    font-size: 1.45rem !important;
+    font-size: 1.4rem !important;
   }
   .product__price-save-badge {
-    font-size: 1.05rem !important;
+    font-size: 1rem !important;
     padding: 3px 8px !important;
   }
 }
@@ -334,26 +338,36 @@
 @media screen and (max-width: 480px) {
   .product__snapmint-card {
     padding: 0.7rem 0.9rem !important;
+    gap: 0.6rem !important;
   }
   .product__snapmint-card--brand {
-    padding-right: 0.8rem !important;
+    padding-right: 0.7rem !important;
+  }
+  .dt-brand-title {
+    font-size: 0.85rem !important;
   }
   .product__snapmint-card--left {
-    gap: 0.8rem !important;
+    gap: 0.7rem !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
   }
   .dt-line1 {
-    font-size: 1.15rem !important;
+    font-size: 1.05rem !important;
     gap: 4px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   .dt-rest {
-    font-size: 0.95rem !important;
+    font-size: 0.88rem !important;
   }
   .dt-line2 {
-    font-size: 0.95rem !important;
+    font-size: 0.88rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   .product__snapmint-card--btn {
-    font-size: 1rem !important;
-    padding: 0.55rem 0.9rem !important;
+    font-size: 0.95rem !important;
+    padding: 0.55rem 0.85rem !important;
   }
 }
 
