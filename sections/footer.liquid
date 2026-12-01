@@ -24,6 +24,46 @@
 
 <div class="footer color-{{ section.settings.color_scheme }} gradient">
   <div class="section-footer container {{ section.settings.section_width }}">
+    {%- if section.settings.show_trust_bar -%}
+      <div class="footer__trust-bar">
+        <div class="footer__trust-item">
+          <span class="footer__trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </span>
+          <div class="footer__trust-copy">
+            <strong>100% Authentic Guarantee</strong>
+            <span>Inspected at our Mumbai facility</span>
+          </div>
+        </div>
+        <div class="footer__trust-item">
+          <span class="footer__trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </span>
+          <div class="footer__trust-copy">
+            <strong>Pan-India Tracked Shipping</strong>
+            <span>24H Instant Ship on ready stock</span>
+          </div>
+        </div>
+        <div class="footer__trust-item">
+          <span class="footer__trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </span>
+          <div class="footer__trust-copy">
+            <strong>Zero Hidden Customs Fees</strong>
+            <span>All-inclusive INR pricing</span>
+          </div>
+        </div>
+        <div class="footer__trust-item">
+          <span class="footer__trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
+          <div class="footer__trust-copy">
+            <strong>0% EMI &amp; Secure Payments</strong>
+            <span>UPI, Cards, Netbanking &amp; Snapmint</span>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
 
     <div class="grid">
       {%- for block in section.blocks -%}
@@ -44,8 +84,8 @@
             {%- when 'custom_liquid' -%}
               <div class="section-footer__content {{ block_content_alignment_class }}">
                 <div class="footer__custom-liquid">
-                  {%- if block.settings.heading -%}
-                    <h3 class="footer__block-heading">{{- block.settings.heading -}}</h3>
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="footer__block-heading">{{- block.settings.heading -}}</h2>
                   {%- endif -%}
                   {{ block.settings.custom_liquid }}
                 </div>
@@ -63,19 +103,19 @@
                 <ul class="footer__links list-unstyled">
                   {%- for link in block.settings.menu.links -%}
                     <li>
-                      <a href="{{- link.url -}}" title="{{- link.title -}}">
+                      <a href="{{- link.url -}}">
                         {{- link.title -}}
                       </a>
                     </li>
                     {%- for child_link in link.links -%}
                       <li>
-                        <a href="{{- child_link.url -}}" title="{{- child_link.title | escape -}}">
+                        <a href="{{- child_link.url -}}">
                           {{- child_link.title | escape -}}
                         </a>
                       </li>
                       {%- for grandchild_link in child_link.links -%}
                         <li>
-                          <a href="{{- grandchild_link.url -}}" title="{{- grandchild_link.title | escape -}}">
+                          <a href="{{- grandchild_link.url -}}">
                             {{- grandchild_link.title | escape -}}
                           </a>
                         </li>
@@ -85,20 +125,20 @@
                 </ul>
               {%- endcapture -%}
               <div class="section-footer__content footer__nav--{{ block.settings.menu_layout }}">
-                <div class="footer__nav-desktop medium-hide small-hide">
-                  <h4 class="footer__block-heading">
+                <nav class="footer__nav-desktop medium-hide small-hide" aria-label="{{- menu_title | escape -}}">
+                  <h2 class="footer__block-heading">
                     {%- if block.settings.title_url != blank -%}
-                      <a href="{{- block.settings.title_url -}}" title="{{- menu_title | escape -}}">
+                      <a href="{{- block.settings.title_url -}}">
                         {{- menu_title | escape -}}
                       </a>
                     {%- else -%}
                       {{- menu_title | escape -}}
                     {%- endif -%}
-                  </h4>
+                  </h2>
                   {{ footer_menu_links }}
-                </div>
+                </nav>
                 <accordion-default class="accordion footer__accordion large-up-hide">
-                  <nav class="footer__nav-mobile">
+                  <nav class="footer__nav-mobile" aria-label="{{- menu_title | escape -}} Mobile">
                     {%- liquid
                       assign details_class = 'accordion__section footer__links-details footer__links-mobile-item'
                       assign details_attr = blank
@@ -136,8 +176,8 @@
 
             {%- when 'social_media' -%}
               <div class="section-footer__content {{ block_content_alignment_class }}">
-                {%- if block.settings.heading -%}
-                  <h3 class="footer__block-heading">{{- block.settings.heading -}}</h3>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="footer__block-heading">{{- block.settings.heading -}}</h2>
                 {%- endif -%}
                 <ul class="footer__social list-unstyled">
                   {% render 'social-media', item_tag: 'li', in_new_tab: block.settings.social_links_in_new_tab, item_icon: block.settings.icons %}
@@ -159,13 +199,26 @@
             {%- when 'newsletter' -%}
               <div class="section-footer__content {{ block_content_alignment_class }}">
                 <div class="footer__newsletter">
-                  {%- if block.settings.heading -%}
-                    <h3 class="footer__block-heading">{{- block.settings.heading -}}</h3>
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="footer__block-heading">{{- block.settings.heading -}}</h2>
                   {%- endif -%}
-                  {%- if block.settings.text -%}
+                  {%- if block.settings.text != blank -%}
                     <div class="footer__newsletter-text rte">{{- block.settings.text -}}</div>
                   {%- endif -%}
                   {%- render 'newsletter-form', namespace: block.id, js_class: 'js-form' -%}
+                  {%- if section.settings.show_store_contact -%}
+                    <address class="footer__nap">
+                      <div class="footer__nap-row">
+                        <span class="footer__nap-label">Mumbai Store</span>
+                        <span>Shop No 2, Kashi Kunj, Khar West, Plot No 27, 3rd Road, Mumbai 400052</span>
+                      </div>
+                      <div class="footer__nap-links">
+                        <a href="mailto:support@unmatchedsupply.com">support@unmatchedsupply.com</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="https://wa.me/917710096203" target="_blank" rel="noopener noreferrer">+91 77100 96203</a>
+                      </div>
+                    </address>
+                  {%- endif -%}
                 </div>
               </div>
             {%- when 'brand' -%}
@@ -189,15 +242,15 @@
                 endif
               -%}
               <div class="section-footer__content footer__brand {{ block_content_alignment_class }}">
-                <a href="{{- routes.root_url -}}" title="{{- footer_brand_name | escape -}}" aria-label="{{- footer_brand_name | escape -}}">
+                <a class="footer__brand-link" href="{{- routes.root_url -}}" aria-label="{{- footer_brand_name | escape }} Home">
                   {%- liquid
                     if block.settings.logo_svg_code != blank
                       echo block.settings.logo_svg_code
                     elsif block.settings.logo != blank
                       assign logo_alt_raw = block.settings.logo.alt | default: footer_brand_name
                       assign logo_alt_lc = logo_alt_raw | downcase
-                      if logo_alt_lc contains 'unmatched kicks' or logo_alt_lc contains 'unamtched kicks'
-                        assign logo_alt_raw = footer_brand_name
+                      if logo_alt_lc contains 'unmatched kicks' or logo_alt_lc contains 'unamtched kicks' or logo_alt_lc == blank
+                        assign logo_alt_raw = 'Unmatched Supply — Authentic Streetwear, Activewear & Sneakers India'
                       endif
                       assign logo_alt = logo_alt_raw | escape
                       render 'image', image: block.settings.logo, section_index: section.index, alt: logo_alt, width: block.settings.logo_width_new, class: 'footer__brand-logo', animation: 'false'
@@ -207,7 +260,21 @@
                   -%}
                 </a>
                 {%- if block.settings.text != blank -%}
-                  <div class="rte">{{ block.settings.text }}</div>
+                  <div class="rte footer__brand-bio">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- assign ig_url = settings.social_instagram_link | default: 'https://www.instagram.com/unmatchedsupply/' -%}
+                {%- if ig_url != blank -%}
+                  <div class="footer__brand-social">
+                    <a
+                      href="{{- ig_url | escape -}}"
+                      class="footer__ig-pill"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                      <span>@unmatchedsupply</span>
+                    </a>
+                  </div>
                 {%- endif -%}
               </div>
 
@@ -221,8 +288,8 @@
                 endif
               %}
               <div class="section-footer__content footer__richtext {{ class_copyright }} text-{{ block.settings.content_alignment }} text-{{ block.settings.content_alignment_for_mobile }}--mobile">
-                {%- if block.settings.heading -%}
-                  <h3 class="footer__block-heading">{{- block.settings.heading -}}</h3>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="footer__block-heading">{{- block.settings.heading -}}</h2>
                 {%- endif -%}
                 {{ block.settings.text | replace: '[year]', current_year }}
               </div>
@@ -258,6 +325,35 @@
         </div>
       {%- endfor -%}
     </div>
+
+    {%- if section.settings.show_seo_collections_bar -%}
+      <nav class="footer__seo-bar" aria-label="Popular Collections and Brands">
+        <h2 class="footer__seo-bar-heading">Popular Searches &amp; Collections in India</h2>
+        <ul class="footer__seo-bar-list list-unstyled">
+          <li><a href="/collections/all">All Products</a></li>
+          <li><a href="/collections/latest-drops-1">Latest Drops</a></li>
+          <li><a href="/collections/gymshark">Gymshark India</a></li>
+          <li><a href="/collections/gymshark-womens">Gymshark Womens</a></li>
+          <li><a href="/collections/young-la">YoungLA India</a></li>
+          <li><a href="/collections/alo">Alo Yoga India</a></li>
+          <li><a href="/collections/lululemon">Lululemon India</a></li>
+          <li><a href="/collections/essentials">Fear of God Essentials</a></li>
+          <li><a href="/collections/jordans">Nike Air Jordans</a></li>
+          <li><a href="/collections/nike-dunks">Nike Dunks</a></li>
+          <li><a href="/collections/yeezy">Yeezy India</a></li>
+          <li><a href="/collections/stussy">Stussy India</a></li>
+          <li><a href="/collections/supreme">Supreme India</a></li>
+          <li><a href="/collections/represent">Represent Clothing</a></li>
+          <li><a href="/collections/on-cloud">On Cloud Running</a></li>
+          <li><a href="/collections/new-balance">New Balance</a></li>
+          <li><a href="/collections/david-protein">David Protein Bars</a></li>
+          <li><a href="/collections/ghost-supplements-india">Ghost Supplements</a></li>
+          <li><a href="/pages/about-us">About Us</a></li>
+          <li><a href="/pages/contact">Contact Mumbai Store</a></li>
+          <li><a href="/pages/faq">FAQs</a></li>
+        </ul>
+      </nav>
+    {%- endif -%}
 
   </div>
 </div>
@@ -305,6 +401,24 @@
       "id": "show_border_top",
       "label": "t:sections.global.settings.show_border_top.label",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_bar",
+      "label": "Show trust and authenticity bar",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seo_collections_bar",
+      "label": "Show popular collections SEO links bar",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_contact",
+      "label": "Show Mumbai store and support info under newsletter",
+      "default": false
     },
     {
       "type": "select",

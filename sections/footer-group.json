@@ -83,14 +83,14 @@
         "brand_TLymXh": {
           "type": "brand",
           "settings": {
-            "column_factor": 3,
+            "column_factor": 2,
             "row_factor": 1,
             "logo": "shopify://shop_images/IMG_1637_JPG.jpg",
             "logo_svg_code": "",
-            "logo_width": 150,
-            "logo_width_mobile": 150,
-            "text": "<p><strong>Unmatched Supply is an independent Indian retailer offering 100% authentic global streetwear, performance activewear, limited-edition sneakers, and imported fitness supplements.</strong></p><p>Since 2022, we have delivered genuine products from leading international brands including <a href=\"/collections/gymshark\">Gymshark</a>, <a href=\"/collections/young-la\">YoungLA</a>, Alo Yoga, Fear of God Essentials, Nike, <a href=\"/collections/david-protein\">David Protein</a>, and <a href=\"/collections/ghost-supplements-india\">Ghost Supplements</a> — stocked in India with reliable Pan-India shipping and zero customs fees.</p><p>We specialize in exclusive drops, performance wear, and wellness essentials inspected at our Mumbai facility and trusted nationwide.</p>",
-            "content_position_vertical": "center",
+            "logo_width": 140,
+            "logo_width_mobile": 128,
+            "text": "<p><strong>Unmatched Supply</strong> is an independent Indian retailer offering 100% authentic global streetwear, performance activewear, limited-edition sneakers, and imported fitness supplements since 2022.</p><p>Shop genuine drops from <a href=\"/collections/gymshark\">Gymshark</a>, <a href=\"/collections/young-la\">YoungLA</a>, <a href=\"/collections/alo\">Alo Yoga</a>, <a href=\"/collections/essentials\">Fear of God Essentials</a>, <a href=\"/collections/jordans\">Nike Jordans</a>, <a href=\"/collections/david-protein\">David Protein</a>, and <a href=\"/collections/ghost-supplements-india\">Ghost Supplements</a> — hand-inspected at our Mumbai hub with Pan-India shipping and zero customs fees.</p>",
+            "content_position_vertical": "start",
             "content_alignment": "start",
             "content_alignment_for_mobile": "start"
           }
@@ -102,23 +102,22 @@
             "row_factor": 1,
             "menu_layout": "vertical",
             "menu": "footer",
-            "title": "Search by Brands",
-            "title_url": "",
-            "menu_link_opacity": 100,
+            "title": "Shop by Brands",
+            "title_url": "/collections",
+            "menu_link_opacity": 85,
             "show_first_menu_on_mobile": true
           }
         },
         "newsletter_wT8pfn": {
           "type": "newsletter",
-          "disabled": true,
           "settings": {
-            "column_factor": 3,
+            "column_factor": 2,
             "row_factor": 1,
-            "heading": "Newsletter",
-            "text": "<p>Sign up to receive 10% off your first order</p>",
+            "heading": "Drop Alerts & Restocks",
+            "text": "<p>Get early access when exclusive Gymshark, YoungLA, sneaker &amp; supplement drops restock in Mumbai.</p>",
             "content_position_vertical": "start",
             "content_alignment": "start",
-            "content_alignment_for_mobile": "center"
+            "content_alignment_for_mobile": "start"
           }
         },
         "link_list_YDgTgy": {
@@ -143,8 +142,8 @@
             "menu_layout": "vertical",
             "menu": "footer2",
             "title": "Info",
-            "title_url": "",
-            "menu_link_opacity": 100,
+            "title_url": "/pages/about-us",
+            "menu_link_opacity": 85,
             "show_first_menu_on_mobile": true
           }
         },
@@ -166,17 +165,20 @@
       "block_order": [
         "brand_TLymXh",
         "link_list_6FaNjd",
+        "link_list_NDtDLY",
         "newsletter_wT8pfn",
         "link_list_YDgTgy",
-        "link_list_NDtDLY",
         "social_media_YeVfDQ"
       ],
       "settings": {
         "spacing_grid": "2",
-        "show_border_top": true,
+        "show_border_top": false,
+        "show_trust_bar": true,
+        "show_seo_collections_bar": true,
+        "show_store_contact": true,
         "section_width": "max-w-fluid",
         "color_scheme": "scheme-6",
-        "spacing_top": "0",
+        "spacing_top": "2",
         "spacing_bottom": "2"
       }
     },
@@ -189,7 +191,7 @@
             "column_factor": 3,
             "row_factor": 1,
             "heading": "",
-            "text": "<p>Copyright © [year] <strong>Unmatched Supply</strong>. All rights reserved. </p>",
+            "text": "<p>Copyright © [year] <strong>Unmatched Supply</strong>. All rights reserved. <span class=\"footer__legal-links\"><a href=\"/policies/privacy-policy\">Privacy</a> &middot; <a href=\"/policies/terms-of-service\">Terms</a> &middot; <a href=\"/policies/refund-policy\">Refunds</a> &middot; <a href=\"/policies/shipping-policy\">Shipping</a> &middot; <a href=\"/sitemap.xml\">Sitemap</a></span></p>",
             "content_position_vertical": "center",
             "content_alignment": "start",
             "content_alignment_for_mobile": "center"
