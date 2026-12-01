@@ -2288,6 +2288,137 @@
         "spacing_top": "2",
         "spacing_bottom": "2"
       }
+    },
+    "google_reviews_fan_umk": {
+      "type": "google-reviews-fan",
+      "blocks": {
+        "review_vinit": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA & Gymshark",
+            "quote": "One of the best places in India for premium gymwear! I've purchased multiple products from Unmatched Supply, and I'm genuinely very happy with the overall experience. Definitely my go-to store!",
+            "author": "Vinit Saini",
+            "rating": 5
+          }
+        },
+        "review_pranav": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Bars & Ghost Whey",
+            "quote": "Most authentic! Absolutely loved the quick and timely delivery. Would've been waiting for months elsewhere, but now Unmatched Supply has become my go-to. Loved the David bars and Ghost Whey Protein!",
+            "author": "Pranav Ajinkya",
+            "rating": 5
+          }
+        },
+        "review_piya": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein Bars",
+            "quote": "I ordered David Protein Bars from them and they actually delivered it in a day! Would 100% recommend ordering from them",
+            "author": "Piya Makhija",
+            "rating": 5
+          }
+        },
+        "review_mahir": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA · Instant Ship",
+            "quote": "Bought a YoungLA product from Unmatched Supply. It was authentic, the quality was great, and my Instant Ship order was dispatched quickly. Really happy with the purchase!",
+            "author": "Mahir Ahuja",
+            "rating": 5
+          }
+        },
+        "review_sriidhar": {
+          "type": "review",
+          "settings": {
+            "product_tag": "Local Guide · Mumbai",
+            "quote": "My Go-to guys for all my shopping needs from anywhere across the world. Legit. Quick. Prompt. Trustworthy. Ease of mind. Dont think twice placing any order with them.",
+            "author": "Sriidhar Ravindhran",
+            "rating": 5
+          }
+        },
+        "review_yash_b": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA & Gymshark",
+            "quote": "Bought some YoungLA and Gymshark pieces from Unmatched Supply and really happy with them! Sharing a few pictures of my purchases. Would definitely shop again.",
+            "author": "Yash Bagdey",
+            "rating": 5
+          }
+        },
+        "review_sadiyah": {
+          "type": "review",
+          "settings": {
+            "product_tag": "Verified Purchase",
+            "quote": "Loved the experience! Genuine product, Their team was very cooperative and prompt with shipping. Definitely buying again!",
+            "author": "sadiyah aziz",
+            "rating": 5
+          }
+        },
+        "review_rudraksh": {
+          "type": "review",
+          "settings": {
+            "product_tag": "Breathedivinity",
+            "quote": "Unmatched supply is place where you can authentic products i've been buying Breathedivinity products from day 1 they've provided authentic products and never disappoint me and their support team is also great",
+            "author": "Rudraksh Grover",
+            "rating": 5
+          }
+        },
+        "review_shujaat": {
+          "type": "review",
+          "settings": {
+            "product_tag": "Verified Purchase",
+            "quote": "Great experience! And delivery has always been on or before time!",
+            "author": "Shujaat Saudagar",
+            "rating": 5
+          }
+        },
+        "review_paras": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA & Gymshark",
+            "quote": "I've been shopping with them since 2025, and I must say, my experience has been absolutely fantastic. What I particularly love is their amazing collection of YoungLA and Gymshark — the overall quality, fit, and uniqueness.",
+            "author": "Dr Paras",
+            "rating": 5
+          }
+        },
+        "review_yash_k": {
+          "type": "review",
+          "settings": {
+            "product_tag": "Verified Purchase",
+            "quote": "Best service",
+            "author": "Yash Karale",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_vinit",
+        "review_pranav",
+        "review_piya",
+        "review_mahir",
+        "review_sriidhar",
+        "review_yash_b",
+        "review_sadiyah",
+        "review_rudraksh",
+        "review_shujaat",
+        "review_paras",
+        "review_yash_k"
+      ],
+      "settings": {
+        "heading_prefix": "Over",
+        "review_count_label": "12+",
+        "heading_middle": "reviews on",
+        "heading_suffix": "from our",
+        "heading_emphasis": "clients",
+        "rating_value": "5.0 / 5.0",
+        "bottom_link_label": "Read more on",
+        "google_reviews_url": "https://www.google.com/maps/search/?api=1&query=Unmatched+Supply+Khar+West+Mumbai",
+        "bg_color": "#ffffff",
+        "autoplay_seconds": 0,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
@@ -2309,6 +2440,7 @@
     "highlighted_product_6R9Nc6",
     "full_width_banner_epa8ah",
     "trust_indicators_M4Bkh9",
+    "google_reviews_fan_umk",
     "social_media_highlights_fVaa73",
     "seo_content_KWr8aE"
   ]

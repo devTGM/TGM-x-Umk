@@ -1,0 +1,413 @@
+{%- if section.blocks.size > 0 -%}
+  {{- 'section-google-reviews-fan.css' | asset_url | stylesheet_tag -}}
+
+  {%- capture google_wordmark -%}
+    <span class="grf-google" aria-label="Google"><span class="grf-google__g1" aria-hidden="true">G</span><span class="grf-google__o1" aria-hidden="true">o</span><span class="grf-google__o2" aria-hidden="true">o</span><span class="grf-google__g2" aria-hidden="true">g</span><span class="grf-google__l" aria-hidden="true">l</span><span class="grf-google__e" aria-hidden="true">e</span></span>
+  {%- endcapture -%}
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} .grf-section {
+      --grf-bg: {{ section.settings.bg_color | default: '#ffffff' }};
+      --grf-pt: {{ section.settings.padding_top | default: 56 | divided_by: 10.0 }}rem;
+      --grf-pb: {{ section.settings.padding_bottom | default: 56 | divided_by: 10.0 }}rem;
+    }
+  {%- endstyle -%}
+
+  <section
+    class="grf-section"
+    aria-labelledby="GrfHeading-{{ section.id }}"
+    data-grf-section="{{ section.id }}"
+  >
+    <div class="grf-container">
+      <div class="grf-header">
+        <h2 class="grf-heading" id="GrfHeading-{{ section.id }}">
+          {{ section.settings.heading_prefix | default: 'Over' }}
+          <strong>{{ section.settings.review_count_label | default: '12+' }}</strong>
+          {{ section.settings.heading_middle | default: 'reviews on' }}
+          <br>
+          {{ google_wordmark }} {{ section.settings.heading_suffix | default: 'from our' }} <em>{{ section.settings.heading_emphasis | default: 'clients' }}</em>
+        </h2>
+
+        <div class="grf-rating-summary" aria-label="Rated {{ section.settings.rating_value | default: '5.0 / 5.0' }} on Google">
+          <span class="grf-rating-score">{{- section.settings.rating_value | default: '5.0 / 5.0' -}}</span>
+          <div class="grf-stars grf-stars--summary" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              <svg class="grf-star-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.25l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.32l-5.9 3.11 1.13-6.58L2.45 9.19l6.6-.96L12 2.25z"/>
+              </svg>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="grf-stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Customer Google Reviews"
+      >
+        <div
+          class="swiper grf-swiper js-grf-swiper"
+          data-autoplay="{{ section.settings.autoplay_seconds | default: 0 }}"
+        >
+          <div class="swiper-wrapper">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign review_author = block.settings.author | strip
+                assign author_words = review_author | split: ' '
+                assign initials = ''
+                for w in author_words limit: 2
+                  assign first_char = w | slice: 0, 1 | upcase
+                  assign initials = initials | append: first_char
+                endfor
+                assign rating = block.settings.rating | default: 5 | plus: 0
+              -%}
+              <div
+                class="swiper-slide grf-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="{{ forloop.index }} of {{ section.blocks.size }}"
+                {{ block.shopify_attributes }}
+              >
+                <article class="grf-card">
+                  <div class="grf-card__top">
+                    {%- if block.settings.product_tag != blank -%}
+                      <p class="grf-card__tag">{{- block.settings.product_tag | escape -}}</p>
+                    {%- endif -%}
+                    {%- if block.settings.quote != blank -%}
+                      <blockquote class="grf-card__quote">
+                        {{- block.settings.quote | escape -}}
+                      </blockquote>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="grf-card__footer">
+                    <div class="grf-card__avatar" aria-hidden="true">
+                      {%- if block.settings.avatar != blank -%}
+                        <img
+                          src="{{ block.settings.avatar | image_url: width: 140 }}"
+                          alt="{{ review_author | escape }}"
+                          loading="lazy"
+                          width="56"
+                          height="56"
+                        >
+                      {%- else -%}
+                        <span>{{- initials | default: 'U' -}}</span>
+                      {%- endif -%}
+                    </div>
+
+                    <div class="grf-card__meta">
+                      <cite class="grf-card__author">{{- review_author | escape -}}</cite>
+                      <div class="grf-stars grf-stars--card" aria-label="{{ rating }} out of 5 stars">
+                        {%- for i in (1..5) -%}
+                          <svg
+                            class="grf-star-icon{% if i > rating %} grf-star-icon--muted{% endif %}"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 2.25l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.32l-5.9 3.11 1.13-6.58L2.45 9.19l6.6-.96L12 2.25z"/>
+                          </svg>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+
+                    <span class="grf-card__quote-mark" aria-hidden="true">&rdquo;</span>
+                  </div>
+                </article>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <p class="visually-hidden js-grf-status" role="status" aria-live="polite"></p>
+
+        {%- if section.blocks.size > 1 -%}
+          <div class="grf-controls">
+            <button
+              type="button"
+              class="grf-nav-btn js-grf-prev"
+              aria-label="Previous review"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="grf-progress js-grf-progress"></div>
+
+            <button
+              type="button"
+              class="grf-nav-btn js-grf-next"
+              aria-label="Next review"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.google_reviews_url != blank -%}
+          <div class="grf-bottom">
+            <a
+              href="{{ section.settings.google_reviews_url }}"
+              class="grf-bottom-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{{ section.settings.bottom_link_label | default: 'Read more on' }}</span>
+              {{ google_wordmark }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const root = document.querySelector('[data-grf-section="{{ section.id }}"]');
+      if (!root) return;
+
+      const initGrfCarousel = () => {
+        const swiperEl = root.querySelector('.js-grf-swiper');
+        if (!swiperEl || typeof Swiper === 'undefined') return;
+        if (swiperEl.swiper) swiperEl.swiper.destroy(true, true);
+
+        const prevBtn = root.querySelector('.js-grf-prev');
+        const nextBtn = root.querySelector('.js-grf-next');
+        const progressEl = root.querySelector('.js-grf-progress');
+        const statusEl = root.querySelector('.js-grf-status');
+        const totalSlides = swiperEl.querySelectorAll('.grf-slide').length;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const autoplaySec = parseInt(swiperEl.dataset.autoplay || '0', 10);
+        let userInteracted = false;
+
+        const applyArcTransforms = (swiper) => {
+          if (reducedMotion || !swiper || !swiper.slides) return;
+          const isMobile = window.innerWidth < 750;
+          swiper.slides.forEach((slide) => {
+            const p = typeof slide.progress === 'number' ? slide.progress : 0;
+            const absP = Math.min(Math.abs(p), 3);
+            const rot = (isMobile ? p * 2.2 : p * 2.0).toFixed(2);
+            const ty = (Math.pow(absP, 1.35) * (isMobile ? 10 : 12)).toFixed(1);
+            slide.style.transform = `translate3d(0, ${ty}px, 0) rotate(${rot}deg)`;
+            slide.style.zIndex = String(10 - Math.round(absP));
+          });
+        };
+
+        const markInteracted = () => {
+          userInteracted = true;
+        };
+        prevBtn?.addEventListener('click', markInteracted);
+        nextBtn?.addEventListener('click', markInteracted);
+
+        const swiperConfig = {
+          slidesPerView: 1.24,
+          spaceBetween: 14,
+          centeredSlides: true,
+          loop: totalSlides >= 10,
+          rewind: totalSlides < 10,
+          watchSlidesProgress: true,
+          grabCursor: true,
+          speed: reducedMotion ? 0 : 450,
+          navigation: prevBtn && nextBtn ? { prevEl: prevBtn, nextEl: nextBtn } : false,
+          pagination: progressEl ? { el: progressEl, type: 'progressbar' } : false,
+          breakpoints: {
+            750: {
+              slidesPerView: 3,
+              spaceBetween: 18
+            },
+            1100: {
+              slidesPerView: 5,
+              spaceBetween: 20
+            }
+          },
+          on: {
+            init(sw) {
+              applyArcTransforms(sw);
+            },
+            setTranslate(sw) {
+              applyArcTransforms(sw);
+            },
+            progress(sw) {
+              applyArcTransforms(sw);
+            },
+            resize(sw) {
+              applyArcTransforms(sw);
+            },
+            sliderFirstMove(sw) {
+              userInteracted = true;
+              swiperEl.classList.add('is-dragging');
+            },
+            touchEnd() {
+              swiperEl.classList.remove('is-dragging');
+            },
+            transitionEnd(sw) {
+              swiperEl.classList.remove('is-dragging');
+              if (statusEl && userInteracted) {
+                const idx = (sw.realIndex || 0) + 1;
+                statusEl.textContent = `Review ${idx} of ${totalSlides}`;
+              }
+            }
+          }
+        };
+
+        if (autoplaySec > 0 && !reducedMotion) {
+          swiperConfig.autoplay = {
+            delay: autoplaySec * 1000,
+            disableOnInteraction: true,
+            pauseOnMouseEnter: true
+          };
+        }
+
+        new Swiper(swiperEl, swiperConfig);
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGrfCarousel);
+      } else {
+        initGrfCarousel();
+      }
+      document.addEventListener('shopify:section:load', (evt) => {
+        if (evt.target && evt.target.contains(root)) initGrfCarousel();
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Google Reviews Fan",
+  "tag": "div",
+  "class": "section-google-reviews-fan",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Over"
+    },
+    {
+      "type": "text",
+      "id": "review_count_label",
+      "label": "Review count highlight",
+      "default": "12+"
+    },
+    {
+      "type": "text",
+      "id": "heading_middle",
+      "label": "Heading middle text",
+      "default": "reviews on"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "from our"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis",
+      "label": "Italic word",
+      "default": "clients"
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Summary rating text",
+      "default": "5.0 / 5.0"
+    },
+    {
+      "type": "text",
+      "id": "bottom_link_label",
+      "label": "Bottom link prefix",
+      "default": "Read more on"
+    },
+    {
+      "type": "url",
+      "id": "google_reviews_url",
+      "label": "Google Reviews link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_seconds",
+      "label": "Autoplay interval (seconds, 0 to disable)",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding (px)",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding (px)",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Google Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "product_tag",
+          "label": "Product / context tag",
+          "default": "Verified Purchase"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "Authentic products and super fast delivery."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Reviewer name",
+          "default": "Verified Customer"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Reviewer photo (optional)"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Google Reviews Fan"
+    }
+  ]
+}
+{% endschema %}
