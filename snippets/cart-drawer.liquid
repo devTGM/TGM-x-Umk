@@ -275,7 +275,6 @@
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
                         <span class="mscart-pc__title" style="display:block;">Standard Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">14 Business Days</span>
                       </span>
                       <span class="mscart-pc__price">
                         {%- if std_shipping_fee == 0 -%}Free{%- else -%}{{ std_shipping_fee | money }}{%- endif -%}
@@ -291,13 +290,6 @@
                       <span class="mscart-pc__radio" aria-hidden="true"></span>
                       <span>
                         <span class="mscart-pc__title" style="display:block;">Express Delivery</span>
-                        <span class="mscart-pc__sub" style="display:block;">
-                          {%- if has_preorder -%}
-                            14 Business Days to Source, Ships in 2 Days
-                          {%- else -%}
-                            Priority Dispatch &middot; 2&ndash;4 Business Days
-                          {%- endif -%}
-                        </span>
                       </span>
                       <span class="mscart-pc__price">{{- exp_shipping_fee | money -}}</span>
                     </button>
