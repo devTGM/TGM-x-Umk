@@ -14,7 +14,7 @@
     assign shop_name = raw_shop_name
   endif
   assign page_canonical_url = canonical_url | default: site_url
-  assign brand_description = 'Unmatched Supply (formerly Unmatched Kicks) is an Indian streetwear, activewear, sneaker, and fitness supplement retailer founded in 2022 in Mumbai. It sources and inspects 100% authentic global brands including Gymshark, YoungLA, Alo Yoga, Fear of God Essentials, David Protein, Nike Air Jordans, and Yeezy for Pan-India delivery with zero customs fees.'
+  assign brand_description = 'Unmatched Supply is an Indian streetwear, activewear, sneaker, and fitness supplement retailer founded in 2022 in Mumbai. It sources and inspects 100% authentic global brands including Gymshark, YoungLA, Alo Yoga, Fear of God Essentials, David Protein, Nike Air Jordans, and Yeezy for Pan-India delivery with zero customs fees.'
 
   assign org_logo = logo | default: shop.brand.logo | default: settings.favicon
   assign org_logo_url = ''
@@ -73,7 +73,7 @@
     endif
   endfor
 
-  assign default_ig_url = 'https://www.instagram.com/unmatchedkicks.in'
+  assign default_ig_url = 'https://www.instagram.com/unmatchedsupply'
   assign delimited_default_ig = '||' | append: default_ig_url | append: '||'
   unless same_as_candidates contains delimited_default_ig
     assign same_as_candidates = delimited_default_ig | append: same_as_candidates | replace_first: '||||', '||'
@@ -405,6 +405,9 @@
   elsif request.page_type == 'article' and article != blank
     assign emit_breadcrumb = true
   endif
+  assign webpage_title = webpage_title | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+  assign webpage_description = webpage_description | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+
   assign breadcrumb_id = page_canonical_url | append: '#breadcrumb'
 -%}
 
@@ -418,13 +421,12 @@
         "name": {{ shop_name | json }},
         "alternateName": [
           "UNMATCHEDSUPPLY",
-          "Unmatched Kicks",
-          "Unmatched Kicks India"
+          "Unmatched Supply India"
         ],
         "url": {{ site_url | json }},
         "description": {{ brand_description | json }},
         "foundingDate": "2022",
-        "email": "unmatchedkicks@gmail.com",
+        "email": "support@unmatchedsupply.com",
         "telephone": "+91-77100-96203",
         "currenciesAccepted": "INR",
         {%- if org_logo_url != blank -%}
@@ -467,7 +469,7 @@
           {
             "@type": "ContactPoint",
             "contactType": "customer support",
-            "email": "unmatchedkicks@gmail.com",
+            "email": "support@unmatchedsupply.com",
             "telephone": "+91-77100-96203",
             "areaServed": "IN",
             "availableLanguage": ["en", "hi"]
@@ -513,6 +515,10 @@
           "@id": {{ site_url | append: '/#website' | json }},
           "url": {{ site_url | json }},
           "name": {{ shop_name | json }},
+          "alternateName": [
+            "UNMATCHEDSUPPLY",
+            "Unmatched Supply India"
+          ],
           "description": {{ brand_description | json }},
           "inLanguage": {{ request.locale.iso_code | default: 'en' | json }},
           "publisher": {

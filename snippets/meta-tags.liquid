@@ -1,7 +1,7 @@
 {%- liquid
   assign site_url = shop.url | default: request.origin
   assign default_home_title = 'Unmatched Supply — Streetwear, Activewear & Sneakers India'
-  assign default_brand_description = "Unmatched Supply (formerly Unmatched Kicks) is India's destination for 100% authentic Gymshark, YoungLA, Alo Yoga, Essentials, David Protein, sneakers & supplements."
+  assign default_brand_description = "Unmatched Supply is India's destination for 100% authentic Gymshark, YoungLA, Alo Yoga, Essentials, David Protein, sneakers & supplements."
 
   assign raw_shop_name = shop.name | strip
   assign raw_shop_name_lc = raw_shop_name | downcase
@@ -197,6 +197,9 @@
   else
     assign meta_description = default_brand_description
   endif
+
+  assign meta_title = meta_title | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+  assign meta_description = meta_description | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
 
   assign meta_title_lc = meta_title | strip | downcase
   assign title_has_brand = false
