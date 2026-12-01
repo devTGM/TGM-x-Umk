@@ -21,9 +21,42 @@ def split_header_and_json(raw: str) -> tuple[str, dict]:
     return header, json.loads(body)
 
 
+def normalize_author(author: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", author.strip().lower())
+
+
+def infer_product_tag(quote: str, raw_tag: str) -> str:
+    tag = (raw_tag or "").strip()
+    is_relative_time = bool(
+        re.search(r"\b(ago|yesterday|today|hour|hours|day|days|week|weeks|month|months|year|years)\b", tag, re.I)
+    )
+    if tag and not is_relative_time:
+        return tag
+
+    q = quote.lower()
+    brands = []
+    if "youngla" in q or "young la" in q:
+        brands.append("YoungLA")
+    if "gymshark" in q:
+        brands.append("Gymshark")
+    if "david" in q:
+        brands.append("David Protein")
+    if "ghost" in q:
+        brands.append("Ghost Supplements")
+    if "breathedivinity" in q:
+        brands.append("Breathedivinity")
+    if "alo" in q:
+        brands.append("Alo Yoga")
+    if "essentials" in q:
+        brands.append("Essentials")
+    if brands:
+        return " & ".join(brands[:2])
+    return "Verified Purchase"
+
+
 def make_block_id(author: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "_", author.lower()).strip("_")[:18] or "buyer"
-    digest = hashlib.sha1(author.strip().lower().encode("utf-8")).hexdigest()[:6]
+    digest = hashlib.sha1(normalize_author(author).encode("utf-8")).hexdigest()[:6]
     return f"review_{slug}_{digest}"
 
 
@@ -75,21 +108,21 @@ def main() -> int:
         changed = True
 
     existing_authors = {
-        (blocks[bid].get("settings", {}).get("author") or "").strip().lower()
+        normalize_author(blocks[bid].get("settings", {}).get("author") or "")
         for bid in block_order
         if bid in blocks
     }
 
     new_ids: list[str] = []
     for item in incoming_reviews:
-        author = (item.get("author") or "").strip()
-        quote = (item.get("quote") or "").strip()
+        author = (item.get("author") or "").strip().rstrip("-").strip()
+        quote = re.sub(r"\s+", " ", (item.get("quote") or "")).strip()
         stars = int(item.get("rating") or 5)
-        tag = (item.get("tag") or "Verified Purchase").strip()
+        tag = infer_product_tag(quote, item.get("tag") or "")
 
         if not author or not quote or stars < 4:
             continue
-        if author.lower() in existing_authors:
+        if normalize_author(author) in existing_authors:
             continue
 
         bid = make_block_id(author)
@@ -106,7 +139,7 @@ def main() -> int:
             },
         }
         new_ids.append(bid)
-        existing_authors.add(author.lower())
+        existing_authors.add(normalize_author(author))
         changed = True
 
     if new_ids:

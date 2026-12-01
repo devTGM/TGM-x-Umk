@@ -2390,9 +2390,59 @@
             "author": "Yash Karale",
             "rating": 5
           }
+        },
+        "review_ajay_maan_e1a208": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "I love David Protein bar when I tried in US but getting the same genuine product in India was a fuss but thanks to Unmatched Supply. Highly recommended!!",
+            "author": "Ajay Maan",
+            "rating": 5
+          }
+        },
+        "review_gaurav_maan_81c7e4": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA",
+            "quote": "Recently came across Young LA and was looking for a good place to shop for it in India. That's when I found Unmatched Supply. Honestly, the experience was pretty smooth. They have some great options, and the overall collection is worth checking out if you're into fitness and streetwear fashion. If you've been searching for Young LA in India, I'd definitely recommend checking out Unmatched Supply. Good collection, easy shopping experience, and definitely worth exploring!",
+            "author": "Gaurav Maan",
+            "rating": 5
+          }
+        },
+        "review_laksh_kumar_373ca4": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "David protein was what I was looking for and that’s how i came across unmatched supply, Glad I found them in India!!!! Loved them and would probably order again!",
+            "author": "Laksh Kumar",
+            "rating": 4
+          }
+        },
+        "review_vansh_chattwal_2d4584": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA",
+            "quote": "My YoungLA order from unmatched supply was a great experience. Loved the quality and overall service. Would definitely recommend them to anyone looking for authentic YoungLA products in India",
+            "author": "Vansh Chattwal",
+            "rating": 4
+          }
+        },
+        "review_pulkit_bharti_d3fec9": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "The peanut butter David protein is one off my favorite and I am genuinely satisfied receiving it from Unmatched Supply for sometimes now. Would highly recommend for quility and original product.",
+            "author": "Pulkit Bharti",
+            "rating": 4
+          }
         }
       },
       "block_order": [
+        "review_ajay_maan_e1a208",
+        "review_gaurav_maan_81c7e4",
+        "review_laksh_kumar_373ca4",
+        "review_vansh_chattwal_2d4584",
+        "review_pulkit_bharti_d3fec9",
         "review_vinit",
         "review_pranav",
         "review_piya",
@@ -2407,11 +2457,11 @@
       ],
       "settings": {
         "heading_prefix": "Over",
-        "review_count_label": "12+",
+        "review_count_label": "17+",
         "heading_middle": "reviews on",
         "heading_suffix": "from our",
         "heading_emphasis": "clients",
-        "rating_value": "5.0 / 5.0",
+        "rating_value": "4.8 / 5.0",
         "bottom_link_label": "Read more on",
         "google_reviews_url": "https://www.google.com/maps/search/?api=1&query=Unmatched+Supply+Khar+West+Mumbai",
         "bg_color": "#ffffff",
