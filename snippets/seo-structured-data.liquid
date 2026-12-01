@@ -267,7 +267,7 @@
   elsif shop_desc_clean != blank and request.page_type == 'index'
     assign webpage_description = shop_desc_clean
   else
-    assign webpage_description = "Unmatched Supply (formerly Unmatched Kicks) is India's destination for 100% authentic Gymshark, YoungLA, Alo Yoga, Essentials, David Protein, sneakers & supplements."
+    assign webpage_description = "Unmatched Supply is India's destination for 100% authentic Gymshark, YoungLA, Alo Yoga, Essentials, David Protein, sneakers & supplements."
   endif
 
   assign resolved_product_collection = collection
@@ -296,8 +296,10 @@
         assign fallback_ghost_collection = pcol
       elsif pcol.handle == 'youngla' and fallback_youngla_collection == blank
         assign fallback_youngla_collection = pcol
-      elsif (pcol.handle == 'gymshark-womens' or pcol.handle == 'gymshark-onyx' or pcol.handle == 'gymshark-instant-ship') and fallback_gymshark_collection == blank
-        assign fallback_gymshark_collection = pcol
+      elsif fallback_gymshark_collection == blank
+        if pcol.handle == 'gymshark-womens' or pcol.handle == 'gymshark-onyx' or pcol.handle == 'gymshark-instant-ship'
+          assign fallback_gymshark_collection = pcol
+        endif
       endif
       if fallback_primary_collection == blank
         unless pcol.handle == 'all' or pcol.handle contains 'sale' or pcol.handle == 'popular-products' or pcol.handle == 'latest-drops-1' or pcol.handle == 'featured' or pcol.handle == 'tax-override'
