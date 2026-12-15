@@ -1,0 +1,196 @@
+{%- comment -%}
+  Generates SEO-optimized, collection-specific image alt text without keyword stuffing or legacy brand leakage.
+  Returns plain unescaped text (callers / snippets/image.liquid / image_tag handle HTML escaping).
+
+  Parameters:
+  - product_ref: {Object} Product object (optional)
+  - collection_ref: {Object} Collection object (optional)
+  - image_obj: {Object} Image or Media object (optional)
+  - image_role: {String} 'collection_banner' | 'collection_card' | 'product_card' | 'product_hover' | 'product_gallery' | 'product_thumb'
+  - image_index: {Number} 0-based index (optional)
+  - heading_fallback: {String} Fallback title for custom collection blocks without collection_ref (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign role_type = image_role | default: 'product_card'
+  if role_type == 'collection_card'
+    assign active_collection = collection_ref
+  else
+    assign active_collection = collection_ref | default: collection
+  endif
+  assign idx_0 = image_index | default: 0 | plus: 0
+  assign idx_1 = idx_0 | plus: 1
+
+  assign generic_handles = '|all|frontpage|popular-products|latest-drops-1|latest-drops|featured|best-sellers|new-arrivals|tax-override|diwali-sale|sale|instant-ship|'
+  assign secondary_handles = '|all|frontpage|popular-products|latest-drops-1|latest-drops|featured|best-sellers|new-arrivals|tax-override|diwali-sale|sale|instant-ship|mens|womens|apparel|accessories|supplements|shoes|'
+
+  assign seo_alt = ''
+
+  if role_type == 'collection_banner' or role_type == 'collection_card'
+    assign raw_col_title = active_collection.title | default: heading_fallback | default: '' | strip
+    assign col_title_clean = raw_col_title | replace: 'UNMATCHED KICKS', 'Unmatched Supply' | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+    assign col_handle = active_collection.handle | default: '' | strip | downcase
+    assign col_title_lc = col_title_clean | downcase
+
+    if col_handle == 'young-la' or col_handle == 'youngla' or col_handle contains 'young-la' or col_handle contains 'youngla' or col_title_lc contains 'youngla' or col_title_lc contains 'young la'
+      if col_handle contains 'instant-ship'
+        assign seo_alt = 'Young LA Instant Ship India – Ready Stock Gym & Streetwear | Unmatched Supply'
+      elsif col_handle contains 'black-friday'
+        assign seo_alt = 'Young LA India Sale – Authentic YoungLA Drops | Unmatched Supply'
+      else
+        assign seo_alt = 'Young LA India – Authentic YoungLA Gym Clothes & Streetwear | Unmatched Supply'
+      endif
+    elsif col_handle == 'gymshark-onyx'
+      assign seo_alt = 'Gymshark Onyx India – Authentic Gymshark Onyx Collection | Unmatched Supply'
+    elsif col_handle == 'gymshark-womens'
+      assign seo_alt = "Gymshark Women's India – Authentic Seamless Leggings & Activewear | Unmatched Supply"
+    elsif col_handle == 'gymshark-instant-ship'
+      assign seo_alt = 'Gymshark Instant Ship India – Ready Stock Activewear | Unmatched Supply'
+    elsif col_handle contains 'gymshark' or col_title_lc contains 'gymshark'
+      assign seo_alt = 'Gymshark India – Authentic Gymshark Activewear & Gym Clothes | Unmatched Supply'
+    elsif col_handle == 'david-protein' or col_handle == 'david' or col_handle contains 'david-protein' or col_title_lc contains 'david protein' or col_title_lc == 'david'
+      assign seo_alt = 'David Protein Bar India – Gold 28g & Bronze 20g Protein Bars | Unmatched Supply'
+    elsif col_handle == 'ghost-supplements-india' or col_handle == 'ghost' or col_handle contains 'ghost' or col_title_lc contains 'ghost'
+      assign seo_alt = 'GHOST Supplements India – Authentic Ghost Legend & Whey Protein | Unmatched Supply'
+    elsif col_title_clean != blank
+      if col_title_lc contains 'india'
+        assign seo_alt = col_title_clean | append: ' – Authentic Store | Unmatched Supply'
+      elsif col_title_clean.size <= 24
+        assign seo_alt = col_title_clean | append: ' India – Shop Authentic ' | append: col_title_clean | append: ' | Unmatched Supply'
+      else
+        assign seo_alt = col_title_clean | append: ' India – 100% Authentic Drops | Unmatched Supply'
+      endif
+    else
+      assign seo_alt = image_obj.alt | default: 'Unmatched Supply Collection India'
+    endif
+
+  elsif product_ref != blank
+    assign resolved_collection = blank
+
+    if active_collection != blank
+      assign active_handle_token = '|' | append: active_collection.handle | append: '|'
+      unless generic_handles contains active_handle_token
+        assign resolved_collection = active_collection
+      endunless
+    endif
+
+    if resolved_collection == blank and product_ref.collections.size > 0
+      assign fallback_sub_col = blank
+      assign fallback_brand_col = blank
+      assign fallback_any_col = blank
+
+      for pcol in product_ref.collections
+        assign pcol_h = pcol.handle | downcase
+        assign pcol_token = '|' | append: pcol_h | append: '|'
+
+        if pcol_h == 'young-la' or pcol_h == 'gymshark' or pcol_h == 'david-protein' or pcol_h == 'ghost-supplements-india'
+          assign resolved_collection = pcol
+          break
+        elsif fallback_sub_col == blank
+          if pcol_h == 'youngla' or pcol_h == 'youngla-instant-ship' or pcol_h contains 'young-la' or pcol_h contains 'youngla' or pcol_h == 'gymshark-onyx' or pcol_h == 'gymshark-womens' or pcol_h == 'gymshark-instant-ship' or pcol_h contains 'gymshark' or pcol_h == 'david' or pcol_h == 'ghost'
+            assign fallback_sub_col = pcol
+          endif
+        endif
+
+        if fallback_brand_col == blank
+          unless secondary_handles contains pcol_token
+            assign fallback_brand_col = pcol
+          endunless
+        endif
+
+        if fallback_any_col == blank
+          unless generic_handles contains pcol_token
+            assign fallback_any_col = pcol
+          endunless
+        endif
+      endfor
+
+      if resolved_collection == blank
+        assign resolved_collection = fallback_sub_col | default: fallback_brand_col | default: fallback_any_col
+      endif
+    endif
+
+    assign prod_title_clean = product_ref.title | default: '' | strip | replace: 'UNMATCHED KICKS', 'UNMATCHED SUPPLY' | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+    assign pt_lc = prod_title_clean | downcase
+    assign pv_lc = product_ref.vendor | default: '' | strip | downcase
+    assign rc_h = resolved_collection.handle | default: '' | downcase
+    assign rc_t = resolved_collection.title | default: '' | strip | replace: 'UNMATCHED KICKS', 'Unmatched Supply' | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+    assign rc_t_lc = rc_t | downcase
+
+    assign is_youngla_ctx = false
+    if rc_h == 'young-la' or rc_h == 'youngla' or rc_h contains 'young-la' or rc_h contains 'youngla'
+      assign is_youngla_ctx = true
+    elsif resolved_collection == blank
+      if pt_lc contains 'youngla' or pt_lc contains 'young la' or pt_lc contains 'yla ' or pt_lc contains 'yla -' or pv_lc contains 'youngla' or pv_lc contains 'young la' or pv_lc == 'yla'
+        assign is_youngla_ctx = true
+      endif
+    endif
+
+    assign is_gymshark_ctx = false
+    if rc_h contains 'gymshark'
+      assign is_gymshark_ctx = true
+    elsif resolved_collection == blank
+      if pt_lc contains 'gymshark' or pv_lc contains 'gymshark'
+        assign is_gymshark_ctx = true
+      endif
+    endif
+
+    assign is_david_ctx = false
+    if rc_h == 'david-protein' or rc_h == 'david' or rc_h contains 'david-protein'
+      assign is_david_ctx = true
+    elsif resolved_collection == blank
+      if pt_lc contains 'david protein' or pv_lc contains 'david'
+        assign is_david_ctx = true
+      endif
+    endif
+
+    assign is_ghost_ctx = false
+    if rc_h == 'ghost-supplements-india' or rc_h == 'ghost' or rc_h contains 'ghost'
+      assign is_ghost_ctx = true
+    elsif resolved_collection == blank
+      if pt_lc contains 'ghost' or pv_lc contains 'ghost'
+        assign is_ghost_ctx = true
+      endif
+    endif
+
+    assign collection_kw = ''
+    if is_youngla_ctx
+      assign collection_kw = 'Young LA India'
+    elsif rc_h == 'gymshark-onyx'
+      assign collection_kw = 'Gymshark Onyx India'
+    elsif rc_h == 'gymshark-womens'
+      assign collection_kw = "Gymshark Women's India"
+    elsif is_gymshark_ctx
+      assign collection_kw = 'Gymshark India'
+    elsif is_david_ctx
+      assign collection_kw = 'David Protein Bar India'
+    elsif is_ghost_ctx
+      assign collection_kw = 'Ghost Supplements India'
+    elsif rc_t != blank
+      if rc_t_lc contains 'india'
+        assign collection_kw = rc_t
+      else
+        assign collection_kw = rc_t | append: ' India'
+      endif
+    endif
+
+    assign angle_suffix = ''
+    if role_type == 'product_hover'
+      assign angle_suffix = ' (Alternate View)'
+    elsif role_type == 'product_thumb'
+      assign angle_suffix = ' (Thumbnail ' | append: idx_1 | append: ')'
+    elsif idx_0 > 0
+      assign angle_suffix = ' (View ' | append: idx_1 | append: ')'
+    endif
+
+    if collection_kw != blank
+      assign seo_alt = prod_title_clean | append: angle_suffix | append: ' – ' | append: collection_kw | append: ' | Unmatched Supply'
+    else
+      assign seo_alt = prod_title_clean | append: angle_suffix | append: ' – Authentic Store India | Unmatched Supply'
+    endif
+
+  else
+    assign fallback_raw = image_obj.alt | default: heading_fallback | default: 'Unmatched Supply India'
+    assign seo_alt = fallback_raw | replace: 'UNMATCHED KICKS', 'Unmatched Supply' | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' | replace: 'Unamtched Kicks', 'Unmatched Supply' | replace: 'unamtched kicks', 'Unmatched Supply'
+  endif
+-%}{{- seo_alt | strip -}}

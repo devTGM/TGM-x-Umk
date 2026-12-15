@@ -78,18 +78,29 @@
               endif
 
               if image_render_condition
-                render 'image', image: product_image, attr: attr, image_per_view: image_per_view, loading: loading, sizes: card_sizes
+                capture product_img_alt
+                  render 'seo-image-alt', product_ref: product_ref, collection_ref: collection, image_obj: product_image, image_role: 'product_card', image_index: 0
+                endcapture
+                render 'image', image: product_image, alt: product_img_alt, attr: attr, image_per_view: image_per_view, loading: loading, sizes: card_sizes
               else
-                render 'image', image: product_image, attr: attr, image_per_view: image_per_view, loading: 'lazy', fetchpriority: 'low', sizes: card_sizes, class: 'hidden'
+                capture product_img_alt
+                  render 'seo-image-alt', product_ref: product_ref, collection_ref: collection, image_obj: product_image, image_role: 'product_card', image_index: forloop.index
+                endcapture
+                render 'image', image: product_image, alt: product_img_alt, attr: attr, image_per_view: image_per_view, loading: 'lazy', fetchpriority: 'low', sizes: card_sizes, class: 'hidden'
               endif
             endif
           endfor
         else
-          render 'image', image: product_ref.featured_image, image_per_view: image_per_view, loading: loading, sizes: card_sizes
+          capture product_img_alt
+            render 'seo-image-alt', product_ref: product_ref, collection_ref: collection, image_obj: product_ref.featured_image, image_role: 'product_card', image_index: 0
+          endcapture
+          render 'image', image: product_ref.featured_image, alt: product_img_alt, image_per_view: image_per_view, loading: loading, sizes: card_sizes
         endif
 
         if settings.product_card_media_hover and product_ref.media.size > 1 and hover_media != nil
-          assign hover_media_alt = hover_media.alt | default: product_ref.title
+          capture hover_media_alt
+            render 'seo-image-alt', product_ref: product_ref, collection_ref: collection, image_obj: hover_media, image_role: 'product_hover', image_index: 1
+          endcapture
           render "image", image: hover_media, alt: hover_media_alt, class: "hover-img", image_per_view: image_per_view, sizes: card_sizes, loading: "lazy", fetchpriority: "low"
         endif
       else

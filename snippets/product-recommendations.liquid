@@ -57,7 +57,10 @@
                 >
                   <div class="mscart-banner__media">
                     {%- if recommendation.featured_image -%}
-                      {%- render 'image', image: recommendation.featured_image, alt: recommendation.featured_image.alt, width: 600 -%}
+                      {%- capture rec_img_alt -%}
+                        {%- render 'seo-image-alt', product_ref: recommendation, image_obj: recommendation.featured_image, image_role: 'product_card' -%}
+                      {%- endcapture -%}
+                      {%- render 'image', image: recommendation.featured_image, alt: rec_img_alt, width: 600 -%}
                     {%- endif -%}
                   </div>
                   <div class="mscart-banner__content">

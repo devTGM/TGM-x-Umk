@@ -52,6 +52,9 @@
     {%- endif -%}
   >
 
+    {%- capture gallery_media_alt -%}
+      {%- render 'seo-image-alt', product_ref: product, collection_ref: collection, image_obj: media, image_role: 'product_gallery', image_index: media_index -%}
+    {%- endcapture -%}
     {%- capture render_media -%}
       {%- case media.media_type -%}
         {%- when 'video' -%}
@@ -60,14 +63,14 @@
           {% render 'external-video', video: media, video_id: media.external_id, video_type: media.host, controls: settings.show_controls_on_product_video %}
         {%- when 'model' -%}
           {%- if card_type == 'grid' -%}
-            {%- render 'image', image: media, section_index: section_index, media_index: media_index, alt: media.alt -%}
+            {%- render 'image', image: media, section_index: section_index, media_index: media_index, alt: gallery_media_alt -%}
           {%- else -%}
             <div class="model-viewer-container">
               {{- media | model_viewer_tag -}}
             </div>
           {% endif %}
         {%- else -%}
-          {%- render 'image', image: media, section_index: section_index, media_index: media_index, alt: media.alt -%}
+          {%- render 'image', image: media, section_index: section_index, media_index: media_index, alt: gallery_media_alt -%}
       {%- endcase -%}
     {%- endcapture -%}
 
@@ -234,7 +237,10 @@
           {%- endif -%}
         </div>
       </div>
-      {%- render 'image', image: media.preview_image, section_index: section.index, media_index: media_index, image_url_width: 128, alt: media.alt -%}
+      {%- capture thumb_media_alt -%}
+        {%- render 'seo-image-alt', product_ref: product, collection_ref: collection, image_obj: media, image_role: 'product_thumb', image_index: media_index -%}
+      {%- endcapture -%}
+      {%- render 'image', image: media.preview_image, section_index: section.index, media_index: media_index, image_url_width: 128, alt: thumb_media_alt -%}
     </div>
   </div>
 {%- endif -%}

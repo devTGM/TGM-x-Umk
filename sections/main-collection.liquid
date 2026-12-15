@@ -213,9 +213,13 @@
       endif
     -%}
     {%- if collection.image -%}
+      {%- capture collection_banner_alt -%}
+        {%- render 'seo-image-alt', collection_ref: collection, image_obj: collection.image, image_role: 'collection_banner' -%}
+      {%- endcapture -%}
+      {%- assign collection_banner_alt = collection_banner_alt | strip -%}
       <div class="collection-hero-banner container {{ section.settings.section_width }}">
         <div class="collection-hero-banner__inner">
-          {{ collection.image | image_url: width: 1400 | image_tag: class: 'collection-hero-banner__image', loading: 'eager', fetchpriority: 'high', alt: collection.title }}
+          {{ collection.image | image_url: width: 1400 | image_tag: class: 'collection-hero-banner__image', loading: 'eager', fetchpriority: 'high', alt: collection_banner_alt }}
           <h1 class="visually-hidden">{{- collection_h1_title | escape -}}</h1>
         </div>
       </div>

@@ -22,8 +22,10 @@
 
   if image != blank
     assign media_class = ' media--overlay'
+    capture image_alt
+      render 'seo-image-alt', collection_ref: collection_ref, image_obj: image, image_role: 'collection_card', heading_fallback: heading
+    endcapture
     capture card_image
-      assign image_alt = image.alt | default: heading | escape
       render 'image', image: image, alt: image_alt
     endcapture
   elsif class_without_image

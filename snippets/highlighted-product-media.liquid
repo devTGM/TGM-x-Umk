@@ -61,7 +61,10 @@
         {%- else -%}
           {%- assign image = media.preview_image -%}
           {%- if additional_image -%}{%- assign image = media -%}{%- endif -%}
-          {%- render 'image', image: image, section_index: section_index, media_index: media_index_for_image, alt: media.alt -%}
+          {%- capture hp_media_alt -%}
+            {%- render 'seo-image-alt', product_ref: product, collection_ref: collection, image_obj: media, image_role: 'product_gallery', image_index: media_index -%}
+          {%- endcapture -%}
+          {%- render 'image', image: image, section_index: section_index, media_index: media_index_for_image, alt: hp_media_alt -%}
       {%- endcase -%}
     </div>
   </div>
@@ -92,7 +95,10 @@
           {% render 'icon', icon_name: 'theme-video' %}
         {%- endif -%}
       </div>
-      {%- render 'image', image: media.preview_image, section_index: section.index, media_index: media_index_for_image, image_url_width: 128, alt: media.alt -%}
+      {%- capture hp_thumb_alt -%}
+        {%- render 'seo-image-alt', product_ref: product, collection_ref: collection, image_obj: media, image_role: 'product_thumb', image_index: media_index -%}
+      {%- endcapture -%}
+      {%- render 'image', image: media.preview_image, section_index: section.index, media_index: media_index_for_image, image_url_width: 128, alt: hp_thumb_alt -%}
     </div>
   </div>
 

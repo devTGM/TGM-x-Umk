@@ -56,7 +56,10 @@
                 <div class="predictive-search__collections-img">
                   <div class="media">
                     {%- if collection.featured_image -%}
-                      {%- render 'image', image: collection.featured_image -%}
+                      {%- capture search_col_alt -%}
+                        {%- render 'seo-image-alt', collection_ref: collection, image_obj: collection.featured_image, image_role: 'collection_card' -%}
+                      {%- endcapture -%}
+                      {%- render 'image', image: collection.featured_image, alt: search_col_alt -%}
                     {%- else -%}
                       {{ 'collection-1' | placeholder_svg_tag }}
                     {%- endif -%}

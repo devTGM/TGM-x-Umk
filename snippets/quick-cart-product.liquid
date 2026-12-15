@@ -6,9 +6,12 @@
           {%- for media in product.media -%}
             <div class="swiper-slide" data-media-id="{{ media.id }}" data-index="{{ forloop.index0 }}">
               <div class="quick-cart-media-box">
+                {%- capture quick_cart_alt -%}
+                  {%- render 'seo-image-alt', product_ref: product, collection_ref: collection, image_obj: media, image_role: 'product_gallery', image_index: forloop.index0 -%}
+                {%- endcapture -%}
                 <img
                   src="{{ media.preview_image | image_url: width: 600 }}"
-                  alt="{{ media.alt | default: product.title | escape }}"
+                  alt="{{ quick_cart_alt | strip | escape }}"
                   loading="lazy"
                 />
               </div>

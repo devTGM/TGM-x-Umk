@@ -1,6 +1,9 @@
 <a href="{{- product_ref.url -}}" class="card-product-small">
   <div class="media card-product-small-media">
-    {%- render 'image', image: product_ref.featured_image, alt: product_ref.featured_image.alt -%}
+    {%- capture small_card_alt -%}
+      {%- render 'seo-image-alt', product_ref: product_ref, collection_ref: collection, image_obj: product_ref.featured_image, image_role: 'product_card' -%}
+    {%- endcapture -%}
+    {%- render 'image', image: product_ref.featured_image, alt: small_card_alt -%}
   </div>
   {% liquid
     assign button_class = 'quick-cart-drawer__trigger quick-cart-drawer__trigger--recommendations button '
