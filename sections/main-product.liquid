@@ -255,7 +255,7 @@
 -%}
 
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {{ product | structured_data | replace: 'UNMATCHED KICKS', 'UNMATCHED SUPPLY' | replace: 'Unmatched Kicks', 'Unmatched Supply' | replace: 'Unmatched kicks', 'Unmatched Supply' | replace: 'unmatched kicks', 'Unmatched Supply' }}
 </script>
 
 {% schema %}

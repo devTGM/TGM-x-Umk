@@ -5,7 +5,7 @@
       "settings": {
         "heading": "Frequently Asked Questions — Unmatched Supply",
         "heading_size": "h3",
-        "text": "<p>Find answers about Unmatched Supply (formerly Unmatched Kicks), our 100% authenticity guarantee, Pan-India shipping, Instant Ship, and customer support.</p>",
+        "text": "<p>Find answers about Unmatched Supply, our 100% authenticity guarantee, Pan-India shipping, Instant Ship, and customer support.</p>",
         "content_alignment": "center",
         "enable_breadcrumbs": true,
         "section_width": "max-w-narrower",
@@ -22,16 +22,7 @@
           "settings": {
             "is_open": true,
             "title": "What is Unmatched Supply?",
-            "text": "<p>Founded in 2022 and based in Mumbai, Unmatched Supply (formerly Unmatched Kicks) is an Indian independent resale retailer offering 100% authentic global streetwear, performance activewear, athleisure, limited-edition sneakers, and fitness supplements with fast Pan-India delivery.</p>",
-            "page": ""
-          }
-        },
-        "topic_rebrand": {
-          "type": "topic",
-          "settings": {
-            "is_open": false,
-            "title": "Are Unmatched Kicks and Unmatched Supply the same store?",
-            "text": "<p>Yes. Unmatched Kicks rebranded to Unmatched Supply (UNMATCHEDSUPPLY) at unmatchedsupply.com while continuing to connect with our community on Instagram at <a href=\"https://www.instagram.com/unmatchedkicks.in\" target=\"_blank\" rel=\"noopener noreferrer\">@unmatchedkicks.in</a>.</p>",
+            "text": "<p>Founded in 2022 and based in Mumbai, Unmatched Supply is an Indian independent resale retailer offering 100% authentic global streetwear, performance activewear, athleisure, limited-edition sneakers, and fitness supplements with fast Pan-India delivery.</p>",
             "page": ""
           }
         },
@@ -85,14 +76,13 @@
           "settings": {
             "is_open": false,
             "title": "How can I contact Unmatched Supply customer support?",
-            "text": "<p>You can message our support team on WhatsApp at <strong>+91 77100 96203</strong> or email us at <a href=\"mailto:unmatchedkicks@gmail.com\">unmatchedkicks@gmail.com</a> with your order ID and registered email for quick assistance.</p>",
+            "text": "<p>You can message our support team on WhatsApp at <strong>+91 77100 96203</strong> or email us at <a href=\"mailto:support@unmatchedsupply.com\">support@unmatchedsupply.com</a> with your order ID and registered email for quick assistance.</p>",
             "page": ""
           }
         }
       },
       "block_order": [
         "topic_what_is",
-        "topic_rebrand",
         "topic_authenticity",
         "topic_brands",
         "topic_shipping_instant",
