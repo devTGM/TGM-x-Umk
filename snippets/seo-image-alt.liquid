@@ -32,7 +32,9 @@
     assign col_handle = active_collection.handle | default: '' | strip | downcase
     assign col_title_lc = col_title_clean | downcase
 
-    if col_handle == 'young-la' or col_handle == 'youngla' or col_handle contains 'young-la' or col_handle contains 'youngla' or col_title_lc contains 'youngla' or col_title_lc contains 'young la'
+    if col_handle == 'youngla-compression'
+      assign seo_alt = 'YoungLA Compression Tees India – Authentic YoungLA Compression Wear | Unmatched Supply'
+    elsif col_handle == 'young-la' or col_handle == 'youngla' or col_handle contains 'young-la' or col_handle contains 'youngla' or col_title_lc contains 'youngla' or col_title_lc contains 'young la'
       if col_handle contains 'instant-ship'
         assign seo_alt = 'Young LA Instant Ship India – Ready Stock Gym & Streetwear | Unmatched Supply'
       elsif col_handle contains 'black-friday'
@@ -154,7 +156,9 @@
     endif
 
     assign collection_kw = ''
-    if is_youngla_ctx
+    if rc_h == 'youngla-compression'
+      assign collection_kw = 'YoungLA Compression India'
+    elsif is_youngla_ctx
       assign collection_kw = 'Young LA India'
     elsif rc_h == 'gymshark-onyx'
       assign collection_kw = 'Gymshark Onyx India'

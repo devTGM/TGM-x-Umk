@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "page_banner_youngla_compression": {
+      "type": "page-banner",
+      "settings": {
+        "enable_transparent_header": false,
+        "heading": "Buy YoungLA Compression Tees & Tops in India",
+        "heading_size": "h3",
+        "text": "<p>Shop 100% authentic <strong>YoungLA compression shirts, Batman &amp; Superman compression tees, longsleeves, and tanks in India</strong> at Unmatched Supply (Khar West, Mumbai). Ready domestic dispatch, final INR pricing, and zero surprise customs duties.</p>",
+        "show_default_description": false,
+        "show_on_description": "both",
+        "content_position": "center",
+        "content_alignment": "start",
+        "media_position": "background",
+        "page_menu": "",
+        "enable_breadcrumbs": true,
+        "section_height": "auto",
+        "content_width": "100%",
+        "video_external": "",
+        "show_controls_on_video": false,
+        "section_height_mobile": "auto",
+        "video_external_mobile": "",
+        "show_controls_on_video_mobile": false,
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-1",
+        "color_scheme_for_media": "scheme-6",
+        "spacing_top": "2",
+        "spacing_bottom": "1"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_top_border_for_utilities_bar": true,
+        "enable_products_count": true,
+        "enable_sorting": true,
+        "enable_opened_accordions": true,
+        "filters": "drawer",
+        "products_per_row": "4",
+        "products_per_row_mobile": "2",
+        "products_per_page": 36,
+        "pagination_style": "load_more",
+        "enable_infinity_scroll": true,
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-1",
+        "spacing_top": "1",
+        "spacing_bottom": "1"
+      }
+    },
+    "seo_content_youngla_compression": {
+      "type": "seo-content",
+      "settings": {
+        "section_layout": "normal",
+        "heading": "YoungLA Compression Tees &amp; Shirts in India — Superman, Batman &amp; Core Fit Guide",
+        "heading_tag": "h2",
+        "heading_size": "h4",
+        "text": "<p>Searching for authentic <strong>YoungLA compression shirts, Superman raglans, or Batman compression tees in India</strong>? At <strong>Unmatched Supply</strong>, every YoungLA compression top is imported via vetted North American channels, inspected in Khar West, Mumbai, priced transparently in INR, and shipped Pan-India with zero hidden customs charges at delivery.</p><h3>Popular YoungLA Compression Lines Stocked in India</h3><ul><li><strong>4117 &amp; 8072 Superman Compression Line:</strong> High-recovery polyester-spandex compression tees and 3/4 raglans engineered for shoulder separation, chest taper, and breathable gym performance.</li><li><strong>4259 Batman Compression Tees:</strong> Signature sculpting athletic compression cut designed for lifters wanting locked-in torso support without restricting bench or overhead press mobility.</li><li><strong>Core &amp; Superhero Compression Tanks / Longsleeves:</strong> Moisture-wicking stretch construction suited for humid Indian gym conditions and year-round indoor training.</li></ul><h3>Sizing Guide for YoungLA Compression Wear in India</h3><ul><li><strong>True-to-Size Sculpted Fit:</strong> Choose your standard US chest size (S: 36–38&quot;, M: 38–40&quot;, L: 40–42&quot;, XL: 42–44&quot;) for classic second-skin compression.</li><li><strong>Relaxed Athletic Fit:</strong> Size up one size if you sit between chest brackets or prefer lighter midsection compression during long workouts.</li></ul><p>Read our full <a href=\"/blogs/news/youngla-india-fit-sizing-buying-guide\">YoungLA India Fit, Sizing &amp; Customs Guide</a> or browse the complete <a href=\"/collections/young-la\">Young LA India collection</a> and <a href=\"/collections/youngla-instant-ship\">YoungLA Instant Ship drops</a>.</p>",
+        "content_alignment": "start",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-5",
+        "spacing_inner": "2",
+        "spacing_top": "4",
+        "spacing_bottom": "4"
+      }
+    },
+    "accordions_youngla_compression": {
+      "type": "accordions",
+      "blocks": {
+        "comp_faq_1": {
+          "type": "topic",
+          "settings": {
+            "is_open": true,
+            "title": "Where can I buy authentic YoungLA Batman and Superman compression tees in India?",
+            "text": "<p>You can shop 100% authentic YoungLA Batman (4259) and Superman (4117 / 8072) compression tops in India at Unmatched Supply (unmatchedsupply.com/collections/youngla-compression). Stock is inspected in Mumbai and shipped Pan-India with zero extra customs duties.</p>",
+            "page": ""
+          }
+        },
+        "comp_faq_2": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Should I size up in YoungLA compression shirts?",
+            "text": "<p>YoungLA compression tees are designed with a tight athletic taper through the chest, arms, and waist. Order your regular size for a true compression fit, or size up one size if you have a broader chest/shoulder frame or want slightly more comfort around the midsection.</p>",
+            "page": ""
+          }
+        },
+        "comp_faq_3": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "What do YoungLA compression shirts cost in India?",
+            "text": "<p>Genuine imported YoungLA compression tops typically range from ₹5,499 to ₹8,999 depending on the drop, colorway, and sleeve style, with final INR checkout pricing and zero surprise customs invoices at delivery.</p>",
+            "page": ""
+          }
+        },
+        "comp_faq_4": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How are YoungLA compression tees verified for authenticity?",
+            "text": "<p>Each piece is checked at our Khar West, Mumbai facility for barcoded YoungLA hangtags, heat-pressed neck labels, seam stitching tension, and 3D rubberized or graphic print quality before dispatch.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "comp_faq_1",
+        "comp_faq_2",
+        "comp_faq_3",
+        "comp_faq_4"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions — YoungLA Compression India",
+        "enable_faq_schema": true,
+        "heading_size": "h3",
+        "section_width": "max-w-fluid",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "page_banner_youngla_compression",
+    "main",
+    "seo_content_youngla_compression",
+    "accordions_youngla_compression"
+  ]
+}

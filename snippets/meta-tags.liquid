@@ -57,16 +57,27 @@
       else
         assign meta_description = 'Buy authentic Ghost Lifestyle supplements in India at Unmatched Supply Mumbai. Shop Ghost Legend Pre-Workout, Ghost Whey, Burn, Pump & collabs with Pan-India delivery & zero customs.'
       endif
+    elsif collection.handle == 'youngla-compression'
+      assign ylc_title_lc = meta_title | strip | downcase
+      unless ylc_title_lc contains 'compression' and ylc_title_lc contains 'india'
+        assign meta_title = 'Buy YoungLA Compression Tees in India | Unmatched Supply'
+      endunless
+
+      if has_custom_page_desc and raw_page_desc_lc contains 'compression' and raw_page_desc_lc contains 'india' and raw_page_desc.size >= 110
+        assign meta_description = raw_page_desc
+      else
+        assign meta_description = 'Buy 100% authentic YoungLA compression tees, tanks & longsleeves in India at Unmatched Supply Mumbai. Superman, Batman & Core fits with Pan-India delivery & zero customs.'
+      endif
     elsif collection.handle == 'young-la' or collection.handle == 'youngla'
       assign youngla_title_lc = meta_title | strip | downcase
       unless youngla_title_lc contains 'young' and youngla_title_lc contains 'india'
-        assign meta_title = 'Young LA India – Buy Authentic YoungLA Gym & Streetwear | Unmatched Supply'
+        assign meta_title = 'Buy YoungLA in India – Authentic Drops | Unmatched Supply'
       endunless
 
-      if has_custom_page_desc and raw_page_desc_lc contains 'young' and raw_page_desc_lc contains 'india' and raw_page_desc.size >= 110
+      if has_custom_page_desc and raw_page_desc_lc contains 'young' and raw_page_desc_lc contains 'india' and raw_page_desc.size >= 110 and raw_page_desc.size <= 165
         assign meta_description = raw_page_desc
       else
-        assign meta_description = 'Buy 100% authentic Young LA (YoungLA) gym wear in India at Unmatched Supply Mumbai. Shop Spartan tees, compression tops, joggers & hoodies with fast Pan-India delivery & zero customs.'
+        assign meta_description = 'Shop 100% authentic Young LA (YoungLA) gym clothes, compression tees & joggers in India at Unmatched Supply Mumbai. Final INR pricing, Instant Ship & zero customs.'
       endif
     elsif collection.handle == 'gymshark' or collection.handle == 'gymshark-womens' or collection.handle == 'gymshark-onyx' or collection.handle == 'gymshark-instant-ship'
       assign gymshark_title_lc = meta_title | strip | downcase
