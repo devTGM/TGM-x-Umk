@@ -12,6 +12,37 @@
     "1658995208ad05f95f": {
       "type": "hero-banner",
       "blocks": {
+        "slide_B3J4qa": {
+          "type": "slide",
+          "settings": {
+            "banner_layout": "hero-banner--full",
+            "color_scheme": "scheme-1",
+            "header_menu_text_color": "#ffffff",
+            "heading": "",
+            "subheading": "",
+            "subheading_link": "",
+            "text": "",
+            "button_link_1": "shopify://collections/palm-angeles",
+            "button_link_1_type": "card",
+            "button_label_1": "Shop now",
+            "button_style_1": "button--text",
+            "button_link_2": "/",
+            "button_label_2": "View more",
+            "button_style_2": "button--outlined",
+            "content_position": "end",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Unmatched_Supply_Supplement_Streetwear_Banner.png",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "enable_media_overlay_desktop": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "shopify://shop_images/website_mobile_7.jpg",
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "enable_media_overlay_mobile": true
+          }
+        },
         "slide_HWUbcj": {
           "type": "slide",
           "settings": {
@@ -193,38 +224,6 @@
             "content_position_mobile": "center",
             "content_alignment_mobile": "center",
             "image_mobile": "shopify://shop_images/GOOGLE_FITBIT_AIR_website_mobile.jpg",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": true
-          }
-        },
-        "slide_B3J4qa": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "button_link_1": "shopify://collections/palm-angeles",
-            "button_link_1_type": "card",
-            "button_label_1": "Shop now",
-            "button_style_1": "button--text",
-            "button_link_2": "/",
-            "button_label_2": "View more",
-            "button_style_2": "button--outlined",
-            "content_position": "end",
-            "content_alignment": "center",
-            "image": "shopify://shop_images/swatch_WEBSITE_BANNER_3_09a5cd99-2513-40e8-bc41-ffb6ba72346f.jpg",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": true,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "image_mobile": "shopify://shop_images/website_mobile_7.jpg",
             "video_external_mobile": "",
             "show_controls_on_video_mobile": false,
             "enable_media_overlay_mobile": true
@@ -930,13 +929,13 @@
         }
       },
       "block_order": [
+        "slide_B3J4qa",
         "slide_HWUbcj",
         "slide_i6Uh9F",
         "slide_rY7BCq",
         "slide_KXkteB",
         "slide_MnqBYk",
         "slide_CwxxYY",
-        "slide_B3J4qa",
         "slide_TLR3VR",
         "slide_9FPzqt",
         "slide_AQYrNY",
@@ -2198,100 +2197,54 @@
         "spacing_bottom": "0"
       }
     },
-    "social_media_highlights_fVaa73": {
-      "type": "social-media-highlights",
-      "blocks": {
-        "image_CHxHpD": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/1_ba4722ad-7a2a-47b0-ad16-f10a04558510.jpg",
-            "image_url": "https://www.instagram.com/p/DMfgk5boIcw/?igsh=MTN5dmo4eG53YWU4eQ==",
-            "card_aspect_ratio": "auto"
-          }
-        },
-        "image_3RkWUa": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/1-1.jpg",
-            "image_url": "",
-            "card_aspect_ratio": "auto"
-          }
-        },
-        "image_m9bXnL": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/2_33c09f16-830b-4448-b894-9309bef2f9cc.jpg",
-            "image_url": "",
-            "card_aspect_ratio": "auto"
-          }
-        },
-        "image_Y3B3TH": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/IMG_4554.jpg",
-            "image_url": "",
-            "card_aspect_ratio": "auto"
-          }
-        },
-        "image_QUHEUH": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/The_glow-up_just_dropped._Rhode_s_newest_collection_goes_live_July_14_clean_dewy_and_ever.jpg",
-            "image_url": "",
-            "card_aspect_ratio": "auto"
-          }
-        }
-      },
-      "block_order": [
-        "image_CHxHpD",
-        "image_3RkWUa",
-        "image_m9bXnL",
-        "image_Y3B3TH",
-        "image_QUHEUH"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".swiper-slide {margin-right: 0px !important;}"
-      ],
-      "settings": {
-        "layout": "stacked",
-        "remove_desktop_spacing": false,
-        "heading": "Join the <em>family</em>",
-        "heading_size": "h3",
-        "subheading": "",
-        "button_label": "Follow us",
-        "button_link": "https://www.instagram.com/unmatchedkicks.in?igsh=ZmJ6bDFtODhtaGg=",
-        "button_style": "button--filled",
-        "button_icon": "brand-instagram",
-        "content_card_color_scheme": "scheme-5",
-        "media_aspect_ratio": "auto",
-        "autoplay_speed": 8,
-        "section_width": "max-w-full",
-        "color_scheme": "scheme-1",
-        "spacing_top": "2",
-        "spacing_bottom": "1"
-      }
-    },
-    "seo_content_KWr8aE": {
-      "type": "seo-content",
-      "name": "t:sections.seo-content.name",
-      "settings": {
-        "section_layout": "normal",
-        "heading": "",
-        "heading_tag": "h2",
-        "heading_size": "h3",
-        "text": "<h1><strong>Gymshark in India, Young LA, Alo Yoga & More – Your Hypewear Destination</strong></h1><p>Unmatched Supply brings the world’s most coveted <strong>gym wear, streetwear, and hypewear</strong> brands straight to India.<br/><br/>Whether you’re chasing gains in the gym, flexing your street style, or elevating your everyday fits — we’ve got <strong>Gymshark, Young LA, Alo Yoga, Fear of God Essentials, and Nike Air Jordans</strong>, all in one place.</p><p>Functional, comfortable, and always on-trend — we help you dress like your favorite athletes and creators, <strong>without international shipping hassle</strong>.</p><p></p><h2><strong>Gymshark in India – Engineered for Performance, Built for Style</strong></h2><p>Train harder, look better.<br/><br/>At Unmatched Supply, you can now shop <strong>Gymshark in India</strong> — featuring their globally loved <strong>gym shirts, leggings, tanks, and hoodies</strong> designed for high-performance workouts.</p><p>From seamless fits to breathable fabrics, our Gymshark collection is curated for those who live and breathe fitness.<br/><br/>No customs, no long waits — just authentic <strong>Gymshark activewear</strong> delivered to your doorstep.</p><p></p><h2><strong>Young LA & Young LA in India – Where Gym Meets Lifestyle</strong></h2><p>Flex your grind with <strong>Young LA’s</strong> bold gym-to-streetwear aesthetic.<br/><br/>Now available <strong>in India exclusively at Unmatched Supply</strong>, <strong>Young LA</strong> is the go-to brand for bodybuilders, lifters, and lifestyle athletes who demand more from their fits.</p><p>Explore <strong>oversized tees, gym shorts, stringers, and pump covers</strong> that combine West Coast style with Indian comfort.<br/><br/>For those who lift heavy and live louder — <strong>Young LA in India</strong> is finally here.</p><p></p><h2><strong>Alo Yoga & Alo in India – Live Your Everyday Movement</strong></h2><p>Bring LA luxury to your everyday workouts.<br/><br/><strong>Alo Yoga</strong> is now available <strong>in India</strong> with our curated selection of leggings, sports bras, and athleisure fits designed for yoga, pilates, and daily comfort.</p><p>Experience <strong>Alo in India</strong> — where mindfulness meets movement, and every outfit makes a statement.</p><p></p><h2><strong>Shop Nike Air Jordans – The Sneaker Icons</strong></h2><p>Step into legend status with our handpicked collection of <strong>Nike Air Jordans</strong>.<br/><br/>Whether you’re chasing retro vibes or the latest drops, Unmatched Supply is your go-to destination to <strong>shop authentic Jordans in India</strong>.</p><p>Every pair tells a story — from hardwood heritage to street-style domination.</p><p></p><h2><strong>Fear of God Essentials India – Minimalism. Luxury. Comfort.</strong></h2><p>Timeless neutrals, relaxed fits, and effortless silhouettes — <strong>Fear of God Essentials</strong> is redefining comfort wear.<br/><br/>Shop <strong>Essentials Fear of God in India</strong> and discover why simplicity never goes out of style.</p><p>From cozy hoodies to signature sweatpants, every piece blends comfort with luxury — the <strong>ultimate fit for your off-duty days</strong>.</p><p></p><h2><strong>Why Choose Unmatched Supply?</strong></h2><p>Because we’re not just a store — we’re India’s <strong>gateway to global hypewear culture</strong>.</p><ul><li>100% Authentic International Brands<br/></li><li>Fast Delivery Across India<br/></li><li>No Customs or Hidden Fees<br/></li><li>Exclusive Drops & Limited Editions<br/></li></ul><p>Join the Unmatched movement — where your <strong>style meets global energy</strong>.</p><p></p><h3><strong>Discover. Shop. Unmatch.</strong></h3><p>Explore our collections now and experience the <strong>future of gym wear, streetwear, and sneaker culture in India</strong> — powered by the world’s top brands and delivered with unmatched authenticity.</p>",
-        "content_alignment": "start",
-        "section_width": "max-w-fluid",
-        "color_scheme": "",
-        "spacing_inner": "1",
-        "spacing_top": "2",
-        "spacing_bottom": "2"
-      }
-    },
     "google_reviews_fan_umk": {
       "type": "google-reviews-fan",
       "blocks": {
+        "review_ajay_maan_e1a208": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "I love David Protein bar when I tried in US but getting the same genuine product in India was a fuss but thanks to Unmatched Supply. Highly recommended!!",
+            "author": "Ajay Maan",
+            "rating": 5
+          }
+        },
+        "review_gaurav_maan_81c7e4": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA",
+            "quote": "Recently came across Young LA and was looking for a good place to shop for it in India. That's when I found Unmatched Supply. Honestly, the experience was pretty smooth. They have some great options, and the overall collection is worth checking out if you're into fitness and streetwear fashion. If you've been searching for Young LA in India, I'd definitely recommend checking out Unmatched Supply. Good collection, easy shopping experience, and definitely worth exploring!",
+            "author": "Gaurav Maan",
+            "rating": 5
+          }
+        },
+        "review_laksh_kumar_373ca4": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "David protein was what I was looking for and that’s how i came across unmatched supply, Glad I found them in India!!!! Loved them and would probably order again!",
+            "author": "Laksh Kumar",
+            "rating": 4
+          }
+        },
+        "review_vansh_chattwal_2d4584": {
+          "type": "review",
+          "settings": {
+            "product_tag": "YoungLA",
+            "quote": "My YoungLA order from unmatched supply was a great experience. Loved the quality and overall service. Would definitely recommend them to anyone looking for authentic YoungLA products in India",
+            "author": "Vansh Chattwal",
+            "rating": 4
+          }
+        },
+        "review_pulkit_bharti_d3fec9": {
+          "type": "review",
+          "settings": {
+            "product_tag": "David Protein",
+            "quote": "The peanut butter David protein is one off my favorite and I am genuinely satisfied receiving it from Unmatched Supply for sometimes now. Would highly recommend for quility and original product.",
+            "author": "Pulkit Bharti",
+            "rating": 4
+          }
+        },
         "review_vinit": {
           "type": "review",
           "settings": {
@@ -2390,51 +2343,6 @@
             "author": "Yash Karale",
             "rating": 5
           }
-        },
-        "review_ajay_maan_e1a208": {
-          "type": "review",
-          "settings": {
-            "product_tag": "David Protein",
-            "quote": "I love David Protein bar when I tried in US but getting the same genuine product in India was a fuss but thanks to Unmatched Supply. Highly recommended!!",
-            "author": "Ajay Maan",
-            "rating": 5
-          }
-        },
-        "review_gaurav_maan_81c7e4": {
-          "type": "review",
-          "settings": {
-            "product_tag": "YoungLA",
-            "quote": "Recently came across Young LA and was looking for a good place to shop for it in India. That's when I found Unmatched Supply. Honestly, the experience was pretty smooth. They have some great options, and the overall collection is worth checking out if you're into fitness and streetwear fashion. If you've been searching for Young LA in India, I'd definitely recommend checking out Unmatched Supply. Good collection, easy shopping experience, and definitely worth exploring!",
-            "author": "Gaurav Maan",
-            "rating": 5
-          }
-        },
-        "review_laksh_kumar_373ca4": {
-          "type": "review",
-          "settings": {
-            "product_tag": "David Protein",
-            "quote": "David protein was what I was looking for and that’s how i came across unmatched supply, Glad I found them in India!!!! Loved them and would probably order again!",
-            "author": "Laksh Kumar",
-            "rating": 4
-          }
-        },
-        "review_vansh_chattwal_2d4584": {
-          "type": "review",
-          "settings": {
-            "product_tag": "YoungLA",
-            "quote": "My YoungLA order from unmatched supply was a great experience. Loved the quality and overall service. Would definitely recommend them to anyone looking for authentic YoungLA products in India",
-            "author": "Vansh Chattwal",
-            "rating": 4
-          }
-        },
-        "review_pulkit_bharti_d3fec9": {
-          "type": "review",
-          "settings": {
-            "product_tag": "David Protein",
-            "quote": "The peanut butter David protein is one off my favorite and I am genuinely satisfied receiving it from Unmatched Supply for sometimes now. Would highly recommend for quility and original product.",
-            "author": "Pulkit Bharti",
-            "rating": 4
-          }
         }
       },
       "block_order": [
@@ -2468,6 +2376,97 @@
         "autoplay_seconds": 0,
         "padding_top": 56,
         "padding_bottom": 56
+      }
+    },
+    "social_media_highlights_fVaa73": {
+      "type": "social-media-highlights",
+      "blocks": {
+        "image_CHxHpD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1_ba4722ad-7a2a-47b0-ad16-f10a04558510.jpg",
+            "image_url": "https://www.instagram.com/p/DMfgk5boIcw/?igsh=MTN5dmo4eG53YWU4eQ==",
+            "card_aspect_ratio": "auto"
+          }
+        },
+        "image_3RkWUa": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1-1.jpg",
+            "image_url": "",
+            "card_aspect_ratio": "auto"
+          }
+        },
+        "image_m9bXnL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2_33c09f16-830b-4448-b894-9309bef2f9cc.jpg",
+            "image_url": "",
+            "card_aspect_ratio": "auto"
+          }
+        },
+        "image_Y3B3TH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_4554.jpg",
+            "image_url": "",
+            "card_aspect_ratio": "auto"
+          }
+        },
+        "image_QUHEUH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_glow-up_just_dropped._Rhode_s_newest_collection_goes_live_July_14_clean_dewy_and_ever.jpg",
+            "image_url": "",
+            "card_aspect_ratio": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "image_CHxHpD",
+        "image_3RkWUa",
+        "image_m9bXnL",
+        "image_Y3B3TH",
+        "image_QUHEUH"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".swiper-slide {margin-right: 0px !important;}"
+      ],
+      "settings": {
+        "layout": "stacked",
+        "remove_desktop_spacing": false,
+        "heading": "Join the <em>family</em>",
+        "heading_size": "h3",
+        "subheading": "",
+        "button_label": "Follow us",
+        "button_link": "https://www.instagram.com/unmatchedkicks.in?igsh=ZmJ6bDFtODhtaGg=",
+        "button_style": "button--filled",
+        "button_icon": "brand-instagram",
+        "content_card_color_scheme": "scheme-5",
+        "media_aspect_ratio": "auto",
+        "autoplay_speed": 8,
+        "section_width": "max-w-full",
+        "color_scheme": "scheme-1",
+        "spacing_top": "2",
+        "spacing_bottom": "1"
+      }
+    },
+    "seo_content_KWr8aE": {
+      "type": "seo-content",
+      "name": "t:sections.seo-content.name",
+      "settings": {
+        "section_layout": "normal",
+        "heading": "",
+        "heading_tag": "h2",
+        "heading_size": "h3",
+        "text": "<h1><strong>Gymshark in India, Young LA, Alo Yoga & More – Your Hypewear Destination</strong></h1><p>Unmatched Supply brings the world’s most coveted <strong>gym wear, streetwear, and hypewear</strong> brands straight to India.<br/><br/>Whether you’re chasing gains in the gym, flexing your street style, or elevating your everyday fits — we’ve got <strong>Gymshark, Young LA, Alo Yoga, Fear of God Essentials, and Nike Air Jordans</strong>, all in one place.</p><p>Functional, comfortable, and always on-trend — we help you dress like your favorite athletes and creators, <strong>without international shipping hassle</strong>.</p><p></p><h2><strong>Gymshark in India – Engineered for Performance, Built for Style</strong></h2><p>Train harder, look better.<br/><br/>At Unmatched Supply, you can now shop <strong>Gymshark in India</strong> — featuring their globally loved <strong>gym shirts, leggings, tanks, and hoodies</strong> designed for high-performance workouts.</p><p>From seamless fits to breathable fabrics, our Gymshark collection is curated for those who live and breathe fitness.<br/><br/>No customs, no long waits — just authentic <strong>Gymshark activewear</strong> delivered to your doorstep.</p><p></p><h2><strong>Young LA & Young LA in India – Where Gym Meets Lifestyle</strong></h2><p>Flex your grind with <strong>Young LA’s</strong> bold gym-to-streetwear aesthetic.<br/><br/>Now available <strong>in India exclusively at Unmatched Supply</strong>, <strong>Young LA</strong> is the go-to brand for bodybuilders, lifters, and lifestyle athletes who demand more from their fits.</p><p>Explore <strong>oversized tees, gym shorts, stringers, and pump covers</strong> that combine West Coast style with Indian comfort.<br/><br/>For those who lift heavy and live louder — <strong>Young LA in India</strong> is finally here.</p><p></p><h2><strong>Alo Yoga & Alo in India – Live Your Everyday Movement</strong></h2><p>Bring LA luxury to your everyday workouts.<br/><br/><strong>Alo Yoga</strong> is now available <strong>in India</strong> with our curated selection of leggings, sports bras, and athleisure fits designed for yoga, pilates, and daily comfort.</p><p>Experience <strong>Alo in India</strong> — where mindfulness meets movement, and every outfit makes a statement.</p><p></p><h2><strong>Shop Nike Air Jordans – The Sneaker Icons</strong></h2><p>Step into legend status with our handpicked collection of <strong>Nike Air Jordans</strong>.<br/><br/>Whether you’re chasing retro vibes or the latest drops, Unmatched Supply is your go-to destination to <strong>shop authentic Jordans in India</strong>.</p><p>Every pair tells a story — from hardwood heritage to street-style domination.</p><p></p><h2><strong>Fear of God Essentials India – Minimalism. Luxury. Comfort.</strong></h2><p>Timeless neutrals, relaxed fits, and effortless silhouettes — <strong>Fear of God Essentials</strong> is redefining comfort wear.<br/><br/>Shop <strong>Essentials Fear of God in India</strong> and discover why simplicity never goes out of style.</p><p>From cozy hoodies to signature sweatpants, every piece blends comfort with luxury — the <strong>ultimate fit for your off-duty days</strong>.</p><p></p><h2><strong>Why Choose Unmatched Supply?</strong></h2><p>Because we’re not just a store — we’re India’s <strong>gateway to global hypewear culture</strong>.</p><ul><li>100% Authentic International Brands<br/></li><li>Fast Delivery Across India<br/></li><li>No Customs or Hidden Fees<br/></li><li>Exclusive Drops & Limited Editions<br/></li></ul><p>Join the Unmatched movement — where your <strong>style meets global energy</strong>.</p><p></p><h3><strong>Discover. Shop. Unmatch.</strong></h3><p>Explore our collections now and experience the <strong>future of gym wear, streetwear, and sneaker culture in India</strong> — powered by the world’s top brands and delivered with unmatched authenticity.</p>",
+        "content_alignment": "start",
+        "section_width": "max-w-fluid",
+        "color_scheme": "",
+        "spacing_inner": "1",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
       }
     }
   },
